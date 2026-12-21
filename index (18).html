@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Say hello</title>
+<style>
+:root{color-scheme:light;--bg:#eef1f6;--ink:#14213d;--box:#fff;--accent:#2438c9;--on:#fff}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111a30;--ink:#eef1f6;--box:#1b2744;--accent:#ffc94a;--on:#14213d}}
+body{margin:0;min-height:100vh;display:grid;place-content:center;gap:1.25rem;padding:1.5rem;box-sizing:border-box;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif}
+main{width:min(30rem,calc(100vw - 3rem));display:grid;gap:1rem}
+h1{font-size:4rem;margin:0}
+textarea{font:inherit;padding:.75rem;border:2px solid var(--ink);border-radius:8px;background:var(--box);color:var(--ink);resize:vertical}
+button{font:600 1.2rem system-ui,sans-serif;padding:1rem;border:0;border-radius:999px;background:var(--accent);color:var(--on);cursor:pointer}
+select{font:inherit;padding:.5rem}
+audio{width:100%}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+p{margin:0;min-height:1.5em}
+</style>
+</head>
+<body>
+<main>
+  <h1>Hello!</h1>
+  <label for="text">Text to read aloud</label>
+  <textarea id="text" rows="3" maxlength="400" dir="auto">Hello! I am your web page. You pressed one button. Outstanding effort.</textarea>
+  <label for="voice">Voice</label>
+  <select id="voice">
+    <option value="af_heart">American woman</option>
+    <option value="am_michael">American man</option>
+    <option value="bf_emma">British woman</option>
+    <option value="bm_george">British man</option>
+  </select>
+  <button id="speak" type="button">Read it aloud</button>
+  <p id="status" role="status"></p>
+  <audio id="player" controls hidden></audio>
+</main>
+<script type="module">
+const button = document.getElementById('speak');
+const status = document.getElementById('status');
+let tts;
+button.addEventListener('click', async () => {
+  const text = document.getElementById('text').value.trim();
+  if (!text) { status.textContent = 'Type something first.'; return; }
+  button.disabled = true;
+  try {
+    if (!tts) {
+      status.textContent = 'Downloading the voice (about 90 MB). Wait…';
+      const { KokoroTTS } = await import('https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/+esm');
+      tts = await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX', { dtype: 'q8', device: 'wasm' });
+    }
+    status.textContent = 'Generating speech…';
+    const audio = await tts.generate(text, { voice: document.getElementById('voice').value });
+    const player = document.getElementById('player');
+    player.src = URL.createObjectURL(audio.toBlob());
+    player.hidden = false;
+    status.textContent = '';
+    await player.play().catch(() => status.textContent = 'Press play on the audio bar.');
+  } catch (e) {
+    status.textContent = 'Could not load or run the voice. Check your internet and open the file in Chrome or Edge.';
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
