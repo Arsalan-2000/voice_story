@@ -3,64 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Say hello</title>
+<title>Napoleon Bonaparte, 1769–1821</title>
 <style>
-:root{color-scheme:light;--bg:#eef1f6;--ink:#14213d;--box:#fff;--accent:#2438c9;--on:#fff}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111a30;--ink:#eef1f6;--box:#1b2744;--accent:#ffc94a;--on:#14213d}}
-body{margin:0;min-height:100vh;display:grid;place-content:center;gap:1.25rem;padding:1.5rem;box-sizing:border-box;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif}
-main{width:min(30rem,calc(100vw - 3rem));display:grid;gap:1rem}
-h1{font-size:4rem;margin:0}
-textarea{font:inherit;padding:.75rem;border:2px solid var(--ink);border-radius:8px;background:var(--box);color:var(--ink);resize:vertical}
-button{font:600 1.2rem system-ui,sans-serif;padding:1rem;border:0;border-radius:999px;background:var(--accent);color:var(--on);cursor:pointer}
-select{font:inherit;padding:.5rem}
-audio{width:100%}
-button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-p{margin:0;min-height:1.5em}
+:root{color-scheme:light;--bg:#f3f5f8;--ink:#17223b;--blue:#1f3a80;--red:#a4222f;--hi:#ffe39a}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#121a2c;--ink:#e8ecf4;--blue:#9db4ff;--red:#ff8b93;--hi:#5c4a12}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.1rem/1.65 Georgia,serif}
+.bar{position:sticky;top:0;background:var(--bg);border-bottom:3px solid var(--red);padding:.6rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font:.85rem system-ui}
+.bar select,.bar button{font:inherit;padding:.35rem;max-width:100%}
+main{max-width:42rem;margin:auto;padding:1rem}
+nav{display:flex;flex-wrap:wrap;gap:1rem;font:1rem system-ui}
+h1{font-size:2.4rem;color:var(--blue);line-height:1.15}
+h2{color:var(--red);border-bottom:1px solid;margin-top:2.5rem}
+h3{color:var(--blue);margin-bottom:0;scroll-margin-top:9rem}
+a{color:var(--blue)}
+.on{background:var(--hi)}
+p[data-r],h3{cursor:pointer}
 </style>
 </head>
 <body>
-<main>
-  <h1>Hello!</h1>
-  <label for="text">Text to read aloud</label>
-  <textarea id="text" rows="3" maxlength="400" dir="auto">Hello! I am your web page. You pressed one button. Outstanding effort.</textarea>
-  <label for="voice">Voice</label>
-  <select id="voice">
-    <option value="af_heart">American woman</option>
-    <option value="am_michael">American man</option>
-    <option value="bf_emma">British woman</option>
-    <option value="bm_george">British man</option>
-  </select>
-  <button id="speak" type="button">Read it aloud</button>
-  <p id="status" role="status"></p>
-  <audio id="player" controls hidden></audio>
-</main>
-<script type="module">
-const button = document.getElementById('speak');
-const status = document.getElementById('status');
-let tts;
-button.addEventListener('click', async () => {
-  const text = document.getElementById('text').value.trim();
-  if (!text) { status.textContent = 'Type something first.'; return; }
-  button.disabled = true;
-  try {
-    if (!tts) {
-      status.textContent = 'Downloading the voice (about 90 MB). Wait…';
-      const { KokoroTTS } = await import('https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/+esm');
-      tts = await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX', { dtype: 'q8', device: 'wasm' });
-    }
-    status.textContent = 'Generating speech…';
-    const audio = await tts.generate(text, { voice: document.getElementById('voice').value });
-    const player = document.getElementById('player');
-    player.src = URL.createObjectURL(audio.toBlob());
-    player.hidden = false;
-    status.textContent = '';
-    await player.play().catch(() => status.textContent = 'Press play on the audio bar.');
-  } catch (e) {
-    status.textContent = 'Could not load or run the voice. Check your internet and open the file in Chrome or Edge.';
-  } finally {
-    button.disabled = false;
+<div class="bar">
+ <label>Start at <select id="start"></select></label>
+ <label>Engine <select id="engine"><option value="device">Device (instant)</option><option value="kokoro">Kokoro (natural, 90 MB)</option></select></label>
+ <label>Voice <select id="voice"><option value="af_heart">American woman</option><option value="am_michael">American man</option><option value="bf_emma">British woman</option><option value="bm_george">British man</option></select></label>
+ <label>Speed <select id="speed"><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option></select></label>
+ <label>Tone (device only) <select id="pitch"><option value="0.7">Deep</option><option value="1" selected>Normal</option><option value="1.4">High</option></select></label>
+ <button id="play">Read</button><button id="stop">Stop</button>
+ <span id="status" role="status"></span>
+</div>
+<main><h1>Napoleon: the man who crowned himself</h1><nav><a href="#story">The story</a> <a href="#battles">Battles</a> <a href="#people">Characters</a> <a href="#places">Geography</a></nav><section id="story"><h2>The story</h2><h3 id="s1">I. The island boy</h3><p data-r>Ajaccio, August 1769. <a href="#letizia">Letizia Bonaparte</a> has just watched her island lose its war against France, and now she gives birth to a son. She names him Napoleone. No one in Paris could care less.</p><p data-r>At nine he is shipped to <a href="#g-brienne">Brienne</a>, small, poor and speaking French like a foreigner. The other boys laugh. He reads, he calculates, and he remembers every one of them.</p><h3 id="s2">II. The guns</h3><p data-r>Then France cuts off its king's head, and suddenly nobody asks who your grandfather was. They ask what you can do.</p><p data-r>What he can do is artillery. At <a href="#toulon">Toulon</a> he looks at a harbour full of British ships, puts his finger on one hill and says, in effect, take that and they leave. They take it. They leave. He is twenty-four and a general.</p><h3 id="s3">III. Love and glory</h3><p data-r>He falls wildly for <a href="#josephine">Joséphine</a>, a widow who knows Paris far better than he does. Days after the wedding he rides to <a href="#italy">Italy</a>, to a ragged, hungry army. He writes her burning letters and wins battles between them.</p><p data-r><a href="#egypt">Egypt</a> follows: pyramids, scholars, sand, and a fleet at the bottom of the sea. A lesser man would be ruined. He sails home, leaves the army behind, and takes the government.</p><h3 id="s4">IV. The crown</h3><p data-r>On 2 December 1804, in Notre-Dame, with the Pope looking on, he places the crown on his own head. The message needs no translator: nobody gave me this.</p><p data-r>He builds as hard as he fights: law, schools, a bank. He also censors the press and brings back slavery in the colonies. The man who rose on talent does not extend the favour to everyone.</p><p data-r>One year later, at <a href="#austerlitz">Austerlitz</a>, he lures two emperors into a trap under a winter sun. Europe learns to fear his hat.</p><h3 id="s5">V. Too far</h3><p data-r>Victory is a poor teacher. He puts relatives on thrones, bleeds in <a href="#spain">Spain</a>, and trades Joséphine for an heir and an Austrian bride, <a href="#marie">Marie Louise</a>.</p><p data-r>Then <a href="#russia">Russia</a>. Hundreds of thousands march east. Moscow is taken and burns. <a href="#alexander">The Tsar</a> simply does not answer. Then comes the snow, and the road home is paved with men.</p><h3 id="s6">VI. One last throw</h3><p data-r>Beaten at <a href="#leipzig">Leipzig</a>, he is sent to Elba, an emperor of one small island. Ten months later he is back. Soldiers sent to arrest him cheer him instead, and the king runs.</p><p data-r>For a hundred days the impossible holds. Then comes a wet Sunday in June at <a href="#waterloo">Waterloo</a>. The Guard, which never retreats, retreats.</p><h3 id="s7">VII. The rock</h3><p data-r><a href="#g-helena">Saint Helena</a>: wind, rats, a suspicious governor, and endless ocean. With no armies left, he fights for his own legend, dictating the version of himself he wants you to believe.</p><p data-r>On 5 May 1821 he dies, aged 51. He lost the war. He did remarkably well with the story.</p></section><section id="battles"><h2>Battles</h2><h3 id="toulon">Toulon, 1793</h3><p data-r>Ground: a harbour ringed by heights.</p><p data-r>Plan: seize the point from which guns could hit the fleet.</p><p data-r>Turn: the fort there fell in a night assault, and the British withdrew.</p><h3 id="italy">Italy, 1796–97</h3><p data-r>Ground: mountain passes and river crossings.</p><p data-r>Plan: get between two enemies and beat one at a time.</p><p data-r>Turn: Rivoli broke Austria’s attempt to relieve Mantua.</p><h3 id="egypt">Egypt, 1798–1801</h3><p data-r>Ground: desert and the Nile.</p><p data-r>Plan: threaten Britain’s route to India.</p><p data-r>Turn: Nelson destroyed the fleet, stranding the army.</p><h3 id="austerlitz">Austerlitz, 1805</h3><p data-r>Ground: the Pratzen Heights, wrapped in morning mist.</p><p data-r>Plan: feign weakness on the right.</p><p data-r>Turn: the allies left the heights to attack it, and Soult climbed up and split them.</p><h3 id="spain">Spain, 1808–14</h3><p data-r>Ground: mountains and poor roads.</p><p data-r>Plan: a quick change of kings.</p><p data-r>Turn: a revolt, guerrillas and Wellington made it a six-year wound.</p><h3 id="russia">Russia, 1812</h3><p data-r>Ground: vast distance.</p><p data-r>Plan: one great victory, then terms.</p><p data-r>Turn: Borodino was bloody, not decisive, and Moscow brought no peace.</p><h3 id="leipzig">Leipzig, 1813</h3><p data-r>Ground: a city crossed by rivers.</p><p data-r>Plan: beat the allies before they combined.</p><p data-r>Turn: they combined, and a bridge blown early trapped his rearguard.</p><h3 id="waterloo">Waterloo, 1815</h3><p data-r>Ground: a muddy ridge south of Brussels.</p><p data-r>Plan: break Wellington before the Prussians came.</p><p data-r>Turn: the ridge held, Blücher arrived, the Guard failed.</p></section><section id="people"><h2>Characters</h2><h3 id="letizia">Letizia, the mother</h3><p data-r>Strict, careful with money, and never fully convinced the good times would last.</p><h3 id="josephine">Joséphine, the love</h3><p data-r>Charming and extravagant. Divorced in 1809 for lack of an heir.</p><h3 id="marie">Marie Louise, the alliance</h3><p data-r>Austrian princess and mother of his son. She did not follow him into exile.</p><h3 id="marshals">The marshals</h3><p data-r>Ney, the brave. Davout, the iron one. Soult, the organiser. Murat, the horseman who married Napoleon’s sister.</p><h3 id="alexander">Alexander I, the Tsar</h3><p data-r>Friend at Tilsit, stone wall in 1812.</p><h3 id="louis">Louis XVIII, the king</h3><p data-r>Took the throne in 1814, fled in 1815, came back after Waterloo.</p><h3 id="wellington">Wellington</h3><p data-r>Patient British master of defence.</p><h3 id="blucher">Blücher</h3><p data-r>Old, fierce Prussian who kept his word at Waterloo.</p></section><section id="places"><h2>Geography</h2><svg viewBox="0 0 480 310" style="width:100%" role="img" aria-label="Positions of key places"><circle cx="159" cy="161" r="4" fill="var(--red)"/><text x="165" y="165" font-size="11" fill="var(--ink)">Ajaccio</text><circle cx="98" cy="91" r="4" fill="var(--red)"/><text x="104" y="95" font-size="11" fill="var(--ink)">Paris</text><circle cx="132" cy="149" r="4" fill="var(--red)"/><text x="138" y="153" font-size="11" fill="var(--ink)">Toulon</text><circle cx="174" cy="152" r="4" fill="var(--red)"/><text x="180" y="156" font-size="11" fill="var(--ink)">Elba</text><circle cx="118" cy="73" r="4" fill="var(--red)"/><text x="124" y="77" font-size="11" fill="var(--ink)">Waterloo</text><circle cx="236" cy="89" r="4" fill="var(--red)"/><text x="242" y="93" font-size="11" fill="var(--ink)">Austerlitz</text><circle cx="194" cy="67" r="4" fill="var(--red)"/><text x="200" y="71" font-size="11" fill="var(--ink)">Leipzig</text><circle cx="433" cy="22" r="4" fill="var(--red)"/><text x="439" y="26" font-size="11" fill="var(--ink)">Moscow</text><circle cx="41" cy="176" r="4" fill="var(--red)"/><text x="47" y="180" font-size="11" fill="var(--ink)">Madrid</text><circle cx="372" cy="280" r="4" fill="var(--red)"/><text x="378" y="284" font-size="11" fill="var(--ink)">Cairo</text></svg><h3 id="g-corsica">Corsica</h3><p data-r>Mountainous Mediterranean island and his birthplace.</p><h3 id="g-brienne">Brienne</h3><p data-r>Small town east of Paris with his military school.</p><h3 id="g-europe">The continent</h3><p data-r>His wars stretched from Madrid to Moscow. Distance, supply and British sea power set the limits.</p><h3 id="g-elba">Elba</h3><p data-r>Island off Italy, close enough to escape from.</p><h3 id="g-helena">Saint Helena</h3><p data-r>South Atlantic rock, far off Africa and off this map. Not close enough to anything.</p></section></main>
+<script>
+const $=id=>document.getElementById(id);
+let parts=[],run=0,tts,audio;
+document.querySelectorAll('main h3, p[data-r]').forEach(el=>el.addEventListener('click',e=>{if(!e.target.closest('a'))read(parts.indexOf(el))}));
+function route(){
+  const el=document.getElementById(location.hash.slice(1))||$('story'),page=el.closest('section');
+  stop();
+  document.querySelectorAll('section').forEach(x=>x.hidden=x!==page);
+  parts=[...page.querySelectorAll('h3, p[data-r]')];
+  $('start').length=0;
+  parts.forEach((p,i)=>{if(p.tagName==='H3')$('start').add(new Option(p.textContent,i))});
+  el===page?scrollTo(0,0):el.scrollIntoView();
+}
+function stop(){run++;speechSynthesis?.cancel();audio?.pause();parts.forEach(p=>p.classList.remove('on'));$('status').textContent=''}
+async function say(text,id){
+  const rate=+$('speed').value;
+  if($('engine').value==='device'){
+    await new Promise((ok,no)=>{const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=rate;u.pitch=+$('pitch').value;u.onend=ok;u.onerror=no;speechSynthesis.speak(u)});
+    return;
   }
-});
+  if(!tts){
+    $('status').textContent='Downloading voice…';
+    const {KokoroTTS}=await import('https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/+esm');
+    tts=await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX',{dtype:'q8',device:'wasm'});
+  }
+  if(id!==run)return;
+  $('status').textContent='Preparing…';
+  const out=await tts.generate(text,{voice:$('voice').value,speed:rate});
+  if(id!==run)return;
+  $('status').textContent='';
+  audio.src=URL.createObjectURL(out.toBlob());
+  await audio.play();
+  await new Promise(ok=>{audio.onended=ok;audio.onpause=ok});
+}
+async function read(from){
+  stop();const id=run;
+  audio=audio||new Audio();
+  try{
+    for(let i=from;i<parts.length&&id===run;i++){
+      parts[i].classList.add('on');parts[i].scrollIntoView({block:'center'});
+      for(const s of parts[i].textContent.match(/[^.!?]+[.!?]*/g)){
+        if(id!==run)return;
+        await say(s.trim(),id);
+      }
+      parts[i].classList.remove('on');
+    }
+  }catch(e){if(id===run)$('status').textContent='Voice failed. Try the other engine, in Chrome or Edge.'}
+}
+$('play').onclick=()=>read(+$('start').value);
+$('stop').onclick=stop;
+addEventListener('hashchange',route);route();
 </script>
 </body>
 </html>
