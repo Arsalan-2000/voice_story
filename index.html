@@ -3,84 +3,745 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Napoleon Bonaparte: an illustrated, read-aloud life. Story, battles, characters, geography, numbers and legacy.">
 <title>Napoleon Bonaparte, 1769–1821</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f3f5f8;--ink:#17223b;--blue:#1f3a80;--red:#a4222f;--hi:#ffe39a}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#121a2c;--ink:#e8ecf4;--blue:#9db4ff;--red:#ff8b93;--hi:#5c4a12}}
-body{margin:0;background:var(--bg);color:var(--ink);font:1.1rem/1.65 Georgia,serif}
-.bar{position:sticky;top:0;background:var(--bg);border-bottom:3px solid var(--red);padding:.6rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font:.85rem system-ui}
-.bar select,.bar button{font:inherit;padding:.35rem;max-width:100%}
-main{max-width:42rem;margin:auto;padding:1rem}
-nav{display:flex;flex-wrap:wrap;gap:1rem;font:1rem system-ui}
-h1{font-size:2.4rem;color:var(--blue);line-height:1.15}
-h2{color:var(--red);border-bottom:1px solid;margin-top:2.5rem}
-h3{color:var(--blue);margin-bottom:0;scroll-margin-top:9rem}
-a{color:var(--blue)}
-.on{background:var(--hi)}
-p[data-r],h3{cursor:pointer}
+:root{color-scheme:light;
+ --bg:#f6f1e7;--panel:#fffdf6;--panel2:#f1e9d6;--ink:#232734;--soft:#4c5162;--mut:#6e7280;
+ --gold:#8a6a1c;--gold2:#c9a24b;--goldink:#2a2108;
+ --red:#a32633;--blue:#2a4480;
+ --line:#e3d9c3;--on:#fbeec6;--onshadow:rgba(201,162,75,.25);--sea:#e7e3d2;--grid:#d9d0b8;
+ --barglass:rgba(246,241,231,.85);
+ --bv:rgba(201,162,75,.16);--bd:rgba(163,38,51,.10);--bm:rgba(42,68,128,.10);
+ --glow1:rgba(201,162,75,.14);--glow2:rgba(42,68,128,.13);
+ --shadow:0 10px 30px rgba(60,45,15,.10)}
+:root[data-theme=dark]{color-scheme:dark;
+ --bg:#0b1120;--panel:#121b30;--panel2:#0e1627;--ink:#e9edf6;--soft:#c2cadb;--mut:#98a1b4;
+ --gold:#d9b45f;--gold2:#e8c976;--goldink:#241c06;
+ --red:#e2545e;--blue:#93aaff;
+ --line:#2a3550;--on:#453a10;--onshadow:rgba(232,201,118,.22);--sea:#0d1526;--grid:#1a2440;
+ --barglass:rgba(11,17,32,.85);
+ --bv:rgba(232,201,118,.14);--bd:rgba(226,84,94,.13);--bm:rgba(147,170,255,.13);
+ --glow1:rgba(232,201,118,.12);--glow2:rgba(147,170,255,.10);
+ --shadow:0 12px 34px rgba(0,0,0,.45)}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme=light]){color-scheme:dark;
+  --bg:#0b1120;--panel:#121b30;--panel2:#0e1627;--ink:#e9edf6;--soft:#c2cadb;--mut:#98a1b4;
+  --gold:#d9b45f;--gold2:#e8c976;--goldink:#241c06;
+  --red:#e2545e;--blue:#93aaff;
+  --line:#2a3550;--on:#453a10;--onshadow:rgba(232,201,118,.22);--sea:#0d1526;--grid:#1a2440;
+  --barglass:rgba(11,17,32,.85);
+  --bv:rgba(232,201,118,.14);--bd:rgba(226,84,94,.13);--bm:rgba(147,170,255,.13);
+  --glow1:rgba(232,201,118,.12);--glow2:rgba(147,170,255,.10);
+  --shadow:0 12px 34px rgba(0,0,0,.45)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.06rem/1.7 "Source Serif 4",Georgia,serif;-webkit-font-smoothing:antialiased}
+.flag{height:4px;background:linear-gradient(90deg,var(--blue) 0 33.3%,#f3f0e8 33.3% 66.6%,var(--red) 66.6%)}
+.bar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:.45rem .7rem;align-items:center;padding:.55rem 1rem;font:.8rem/1.4 system-ui,sans-serif;border-bottom:1px solid var(--line);background:var(--bg);background:var(--barglass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bar label{display:flex;align-items:center;gap:.3rem;color:var(--mut);white-space:nowrap}
+.bar select{font:inherit;padding:.28rem .4rem;max-width:12rem;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.bar button{font:inherit;padding:.35rem .8rem;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.bar button:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+#play{background:var(--gold2);border-color:var(--gold2);color:var(--goldink);font-weight:700}
+#status{color:var(--gold);min-width:5rem}
+#rprog{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold2),var(--red));transition:width .5s;pointer-events:none}
+main{max-width:60rem;margin:auto;padding:1rem 1.2rem 2rem}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif}
+.hero{display:grid;grid-template-columns:1fr auto;gap:1.4rem;align-items:center;margin-top:1.6rem;padding:clamp(1.4rem,4vw,2.4rem);border:1px solid var(--line);border-radius:20px;background:radial-gradient(70% 110% at 10% -10%,var(--glow1),transparent 60%),radial-gradient(55% 90% at 100% 115%,var(--glow2),transparent 60%),var(--panel);box-shadow:var(--shadow)}
+.kicker{margin:0 0 .5rem;font:.72rem system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+h1{margin:.1rem 0 .8rem;font-size:clamp(2.1rem,5.2vw,3.3rem);line-height:1.08;font-weight:800;color:var(--ink)}
+@supports (-webkit-background-clip:text){h1{background:linear-gradient(100deg,var(--ink) 55%,var(--gold) 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}}
+.lede{margin:0 0 1.1rem;max-width:36em;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.1rem}
+.chip{font:.75rem system-ui,sans-serif;padding:.3rem .75rem;border:1px solid var(--line);border-radius:999px;background:var(--panel2);color:var(--ink);white-space:nowrap}
+.hint{margin:0;font:.82rem system-ui,sans-serif;color:var(--mut)}
+.crest{width:132px;height:132px}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.crest{display:none}}
+nav{display:flex;flex-wrap:wrap;gap:.55rem;margin:1.5rem 0 1rem;font:.85rem system-ui,sans-serif}
+nav a{padding:.45rem .95rem;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;transition:transform .15s,background .2s}
+nav a:hover{transform:translateY(-1px)}
+nav a.on{background:var(--gold2);border-color:var(--gold2);color:var(--goldink);font-weight:600}
+h2{display:flex;align-items:center;gap:.7rem;margin:2.4rem 0 1.1rem;padding-bottom:.55rem;border-bottom:1px solid var(--line);color:var(--red);font-size:1.65rem;font-weight:700}
+h2::before{content:"";width:26px;height:4px;border-radius:3px;background:linear-gradient(90deg,var(--gold2),var(--red))}
+h3{margin:1.9rem 0 .7rem;color:var(--blue);font-size:1.28rem;line-height:1.3;scroll-margin-top:9rem}
+h3 .rn{display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;margin-right:.55rem;border:1px solid var(--gold2);border-radius:10px;color:var(--gold);font:.85rem system-ui,sans-serif;font-weight:600;background:var(--panel2);vertical-align:2px}
+a{color:var(--blue);text-decoration-color:var(--blue);text-underline-offset:3px}
+a:hover{color:var(--gold)}
+.on{background:var(--on);border-radius:8px;box-shadow:0 0 0 4px var(--onshadow)}
+[data-r],h3{cursor:pointer}
+[data-r]{transition:background-color .35s,box-shadow .35s}
+blockquote.q{margin:1.7rem 0;padding:1.15rem 1.5rem 1.05rem;border-left:3px solid var(--gold2);border-radius:0 14px 14px 0;background:var(--panel);font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:1.14rem;line-height:1.6}
+.q .who{display:block;margin-top:.6rem;font:.78rem system-ui,sans-serif;font-style:normal;letter-spacing:.05em;color:var(--mut)}
+.chapter{margin:0 0 2.2rem}
+#story .chapter>p:first-of-type::first-letter{float:left;font-family:"Playfair Display",Georgia,serif;font-size:3.1em;line-height:.85;padding:.05em .14em 0 0;color:var(--red);font-weight:700}
+.bcard{margin:1.3rem 0;padding:1.25rem 1.4rem;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow)}
+.bcard header{display:flex;flex-wrap:wrap;gap:.5rem .6rem;align-items:center}
+.bcard h3{margin:0;font-size:1.3rem}
+.yr{font:.72rem system-ui,sans-serif;padding:.2rem .6rem;border:1px solid var(--line);border-radius:999px;color:var(--mut)}
+.badge{font:.68rem system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:.24rem .6rem;border-radius:999px;font-weight:700}
+.badge.v{color:var(--gold);border:1px solid var(--gold2);background:var(--bv)}
+.badge.d{color:var(--red);border:1px solid var(--red);background:var(--bd)}
+.badge.m{color:var(--blue);border:1px solid var(--blue);background:var(--bm)}
+.scale{margin-left:auto;font:.75rem system-ui,sans-serif;color:var(--mut);white-space:nowrap}
+@media(max-width:700px){.scale{margin-left:0;width:100%}}
+.leadp{margin:.85rem 0 .55rem;color:var(--soft)}
+.rows p{position:relative;margin:.5rem 0;padding-left:6rem}
+.lab{position:absolute;left:0;top:.18em;font:.62rem system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:.22rem .5rem;border:1px solid var(--line);border-radius:7px;background:var(--panel2);color:var(--gold)}
+.why{margin-top:.85rem;padding-top:.8rem;border-top:1px dashed var(--line);color:var(--mut)}
+.why b{color:var(--ink)}
+@media(max-width:620px){.rows p{padding-left:0}.lab{position:static;display:inline-block;margin-right:.55rem}}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin:1.3rem 0}
+.pcard{padding:1.05rem 1.15rem;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:var(--shadow)}
+.pcard h3{margin:0 0 .55rem;font-size:1.08rem}
+.role{font:.62rem system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-left:.4rem;white-space:nowrap}
+.pcard p{margin:0;font-size:.95rem;color:var(--soft)}
+.mapwrap{margin:1.5rem 0;padding:1rem;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow)}
+.mapwrap svg{display:block;width:100%;height:auto}
+.mapnote{margin:.6rem 0 0;font:.78rem system-ui,sans-serif;color:var(--mut)}
+svg text{font-family:system-ui,sans-serif;paint-order:stroke;stroke:var(--panel);stroke-width:3px}
+.pin circle{fill:var(--red);stroke:var(--panel);stroke-width:1.8;transition:transform .2s;transform-box:fill-box;transform-origin:center}
+.pin:hover circle{fill:var(--gold2);transform:scale(1.4)}
+.pin text{fill:var(--ink);font-size:12.5px}
+.route{fill:none;stroke:var(--red);stroke-width:2.2;opacity:.8}
+.route.ret{stroke-dasharray:6 5;opacity:.75}
+.route.gold{stroke:var(--gold2)}
+.sealab{fill:var(--mut);font-size:11px;font-style:italic;letter-spacing:.28em}
+.rlab{fill:var(--mut);font-size:11px;letter-spacing:.06em}
+.legend rect,.inset rect{fill:var(--panel);stroke:var(--line)}
+.legend text,.inset text{fill:var(--ink);stroke:none}
+.mgrid line{stroke:var(--grid);stroke-width:1}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin:1.3rem 0}
+.stat{padding:1.15rem 1rem;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow);text-align:center}
+.stat p{margin:0;font:.85rem system-ui,sans-serif;line-height:1.5;color:var(--soft)}
+.num{display:block;margin-bottom:.3rem;font-family:"Playfair Display",Georgia,serif;font-size:2.1rem;font-weight:800;color:var(--gold)}
+.scrollx{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font:.88rem system-ui,sans-serif;min-width:420px}
+th{padding:.6rem .9rem;text-align:left;border-bottom:2px solid var(--gold2);color:var(--gold);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+td{padding:.55rem .9rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td:first-child{white-space:nowrap;color:var(--blue);font-weight:600;font-variant-numeric:tabular-nums}
+tbody tr:hover{background:var(--panel2)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin:1.3rem 0}
+.myth{padding:1.05rem 1.15rem;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:12px;background:var(--panel)}
+.myth p{margin:0;font-size:.93rem}
+.myth b:nth-of-type(1){color:var(--red)}
+.myth b:nth-of-type(2){color:var(--gold)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.1rem;margin:1.3rem 0}
+.lcol{padding:1.2rem 1.3rem;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow)}
+.lcol.good{border-top:3px solid var(--gold2)}
+.lcol.bad{border-top:3px solid var(--red)}
+.lcol p{margin:.7rem 0;font-size:.95rem;color:var(--soft)}
+.lcol p:first-child{margin-top:0}
+.lcol p b{color:var(--ink)}
+.lcol.good p b{color:var(--gold)}
+.lcol.bad p b{color:var(--red)}
+footer.site{margin:3rem 0 1.5rem;text-align:center;font:.82rem system-ui,sans-serif;color:var(--mut)}
+.fstrip{width:200px;height:4px;margin:0 auto .8rem;border-radius:3px;background:linear-gradient(90deg,var(--blue) 0 33.3%,#f3f0e8 33.3% 66.6%,var(--red) 66.6%)}
+.tiny{font-size:.72rem;opacity:.8}
+::selection{background:var(--gold2);color:var(--goldink)}
+.totop{position:fixed;right:1.1rem;bottom:1.1rem;z-index:60;display:grid;place-items:center;width:2.7rem;height:2.7rem;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--gold);box-shadow:var(--shadow);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.totop.show{opacity:1;pointer-events:auto;transform:none}
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s ease}
+.js .reveal.seen{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div class="flag"></div>
 <div class="bar">
+ <span style="display:flex;align-items:center;gap:.4rem;font-weight:700;letter-spacing:.14em;color:var(--gold)"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="var(--gold2)" stroke-width="1.5"/><text x="12" y="16.5" text-anchor="middle" font-size="13" font-weight="700" font-family="Georgia" fill="var(--gold)">N</text></svg>NAPOLEON</span>
  <label>Start at <select id="start"></select></label>
  <label>Engine <select id="engine"><option value="device">Device (instant)</option><option value="kokoro">Kokoro (natural, 90 MB)</option></select></label>
  <label>Voice <select id="voice"><option value="af_heart">American woman</option><option value="am_michael">American man</option><option value="bf_emma">British woman</option><option value="bm_george">British man</option></select></label>
  <label>Speed <select id="speed"><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option></select></label>
  <label>Tone (device only) <select id="pitch"><option value="0.7">Deep</option><option value="1" selected>Normal</option><option value="1.4">High</option></select></label>
- <button id="play">Read</button><button id="stop">Stop</button>
+ <button id="tbtn" type="button">Theme: auto</button>
+ <button id="play" type="button">Read</button><button id="stop" type="button">Stop</button>
  <span id="status" role="status"></span>
+ <div id="rprog"></div>
 </div>
-<main><h1>Napoleon: the man who crowned himself</h1><nav><a href="#story">The story</a> <a href="#battles">Battles</a> <a href="#people">Characters</a> <a href="#places">Geography</a></nav><section id="story"><h2>The story</h2><h3 id="s1">I. The island boy</h3><p data-r>Ajaccio, August 1769. <a href="#letizia">Letizia Bonaparte</a> has just watched her island lose its war against France, and now she gives birth to a son. She names him Napoleone. No one in Paris could care less.</p><p data-r>At nine he is shipped to <a href="#g-brienne">Brienne</a>, small, poor and speaking French like a foreigner. The other boys laugh. He reads, he calculates, and he remembers every one of them.</p><h3 id="s2">II. The guns</h3><p data-r>Then France cuts off its king's head, and suddenly nobody asks who your grandfather was. They ask what you can do.</p><p data-r>What he can do is artillery. At <a href="#toulon">Toulon</a> he looks at a harbour full of British ships, puts his finger on one hill and says, in effect, take that and they leave. They take it. They leave. He is twenty-four and a general.</p><h3 id="s3">III. Love and glory</h3><p data-r>He falls wildly for <a href="#josephine">Joséphine</a>, a widow who knows Paris far better than he does. Days after the wedding he rides to <a href="#italy">Italy</a>, to a ragged, hungry army. He writes her burning letters and wins battles between them.</p><p data-r><a href="#egypt">Egypt</a> follows: pyramids, scholars, sand, and a fleet at the bottom of the sea. A lesser man would be ruined. He sails home, leaves the army behind, and takes the government.</p><h3 id="s4">IV. The crown</h3><p data-r>On 2 December 1804, in Notre-Dame, with the Pope looking on, he places the crown on his own head. The message needs no translator: nobody gave me this.</p><p data-r>He builds as hard as he fights: law, schools, a bank. He also censors the press and brings back slavery in the colonies. The man who rose on talent does not extend the favour to everyone.</p><p data-r>One year later, at <a href="#austerlitz">Austerlitz</a>, he lures two emperors into a trap under a winter sun. Europe learns to fear his hat.</p><h3 id="s5">V. Too far</h3><p data-r>Victory is a poor teacher. He puts relatives on thrones, bleeds in <a href="#spain">Spain</a>, and trades Joséphine for an heir and an Austrian bride, <a href="#marie">Marie Louise</a>.</p><p data-r>Then <a href="#russia">Russia</a>. Hundreds of thousands march east. Moscow is taken and burns. <a href="#alexander">The Tsar</a> simply does not answer. Then comes the snow, and the road home is paved with men.</p><h3 id="s6">VI. One last throw</h3><p data-r>Beaten at <a href="#leipzig">Leipzig</a>, he is sent to Elba, an emperor of one small island. Ten months later he is back. Soldiers sent to arrest him cheer him instead, and the king runs.</p><p data-r>For a hundred days the impossible holds. Then comes a wet Sunday in June at <a href="#waterloo">Waterloo</a>. The Guard, which never retreats, retreats.</p><h3 id="s7">VII. The rock</h3><p data-r><a href="#g-helena">Saint Helena</a>: wind, rats, a suspicious governor, and endless ocean. With no armies left, he fights for his own legend, dictating the version of himself he wants you to believe.</p><p data-r>On 5 May 1821 he dies, aged 51. He lost the war. He did remarkably well with the story.</p></section><section id="battles"><h2>Battles</h2><h3 id="toulon">Toulon, 1793</h3><p data-r>Ground: a harbour ringed by heights.</p><p data-r>Plan: seize the point from which guns could hit the fleet.</p><p data-r>Turn: the fort there fell in a night assault, and the British withdrew.</p><h3 id="italy">Italy, 1796–97</h3><p data-r>Ground: mountain passes and river crossings.</p><p data-r>Plan: get between two enemies and beat one at a time.</p><p data-r>Turn: Rivoli broke Austria’s attempt to relieve Mantua.</p><h3 id="egypt">Egypt, 1798–1801</h3><p data-r>Ground: desert and the Nile.</p><p data-r>Plan: threaten Britain’s route to India.</p><p data-r>Turn: Nelson destroyed the fleet, stranding the army.</p><h3 id="austerlitz">Austerlitz, 1805</h3><p data-r>Ground: the Pratzen Heights, wrapped in morning mist.</p><p data-r>Plan: feign weakness on the right.</p><p data-r>Turn: the allies left the heights to attack it, and Soult climbed up and split them.</p><h3 id="spain">Spain, 1808–14</h3><p data-r>Ground: mountains and poor roads.</p><p data-r>Plan: a quick change of kings.</p><p data-r>Turn: a revolt, guerrillas and Wellington made it a six-year wound.</p><h3 id="russia">Russia, 1812</h3><p data-r>Ground: vast distance.</p><p data-r>Plan: one great victory, then terms.</p><p data-r>Turn: Borodino was bloody, not decisive, and Moscow brought no peace.</p><h3 id="leipzig">Leipzig, 1813</h3><p data-r>Ground: a city crossed by rivers.</p><p data-r>Plan: beat the allies before they combined.</p><p data-r>Turn: they combined, and a bridge blown early trapped his rearguard.</p><h3 id="waterloo">Waterloo, 1815</h3><p data-r>Ground: a muddy ridge south of Brussels.</p><p data-r>Plan: break Wellington before the Prussians came.</p><p data-r>Turn: the ridge held, Blücher arrived, the Guard failed.</p></section><section id="people"><h2>Characters</h2><h3 id="letizia">Letizia, the mother</h3><p data-r>Strict, careful with money, and never fully convinced the good times would last.</p><h3 id="josephine">Joséphine, the love</h3><p data-r>Charming and extravagant. Divorced in 1809 for lack of an heir.</p><h3 id="marie">Marie Louise, the alliance</h3><p data-r>Austrian princess and mother of his son. She did not follow him into exile.</p><h3 id="marshals">The marshals</h3><p data-r>Ney, the brave. Davout, the iron one. Soult, the organiser. Murat, the horseman who married Napoleon’s sister.</p><h3 id="alexander">Alexander I, the Tsar</h3><p data-r>Friend at Tilsit, stone wall in 1812.</p><h3 id="louis">Louis XVIII, the king</h3><p data-r>Took the throne in 1814, fled in 1815, came back after Waterloo.</p><h3 id="wellington">Wellington</h3><p data-r>Patient British master of defence.</p><h3 id="blucher">Blücher</h3><p data-r>Old, fierce Prussian who kept his word at Waterloo.</p></section><section id="places"><h2>Geography</h2><svg viewBox="0 0 480 310" style="width:100%" role="img" aria-label="Positions of key places"><circle cx="159" cy="161" r="4" fill="var(--red)"/><text x="165" y="165" font-size="11" fill="var(--ink)">Ajaccio</text><circle cx="98" cy="91" r="4" fill="var(--red)"/><text x="104" y="95" font-size="11" fill="var(--ink)">Paris</text><circle cx="132" cy="149" r="4" fill="var(--red)"/><text x="138" y="153" font-size="11" fill="var(--ink)">Toulon</text><circle cx="174" cy="152" r="4" fill="var(--red)"/><text x="180" y="156" font-size="11" fill="var(--ink)">Elba</text><circle cx="118" cy="73" r="4" fill="var(--red)"/><text x="124" y="77" font-size="11" fill="var(--ink)">Waterloo</text><circle cx="236" cy="89" r="4" fill="var(--red)"/><text x="242" y="93" font-size="11" fill="var(--ink)">Austerlitz</text><circle cx="194" cy="67" r="4" fill="var(--red)"/><text x="200" y="71" font-size="11" fill="var(--ink)">Leipzig</text><circle cx="433" cy="22" r="4" fill="var(--red)"/><text x="439" y="26" font-size="11" fill="var(--ink)">Moscow</text><circle cx="41" cy="176" r="4" fill="var(--red)"/><text x="47" y="180" font-size="11" fill="var(--ink)">Madrid</text><circle cx="372" cy="280" r="4" fill="var(--red)"/><text x="378" y="284" font-size="11" fill="var(--ink)">Cairo</text></svg><h3 id="g-corsica">Corsica</h3><p data-r>Mountainous Mediterranean island and his birthplace.</p><h3 id="g-brienne">Brienne</h3><p data-r>Small town east of Paris with his military school.</p><h3 id="g-europe">The continent</h3><p data-r>His wars stretched from Madrid to Moscow. Distance, supply and British sea power set the limits.</p><h3 id="g-elba">Elba</h3><p data-r>Island off Italy, close enough to escape from.</p><h3 id="g-helena">Saint Helena</h3><p data-r>South Atlantic rock, far off Africa and off this map. Not close enough to anything.</p></section></main>
+<main>
+<header class="hero reveal">
+ <div>
+  <p class="kicker">1769 – 1821 · An illustrated life, read aloud</p>
+  <h1>Napoleon: the man who crowned himself</h1>
+  <p class="lede">Artillery officer at sixteen, general at twenty-four, Emperor at thirty-five — and a prisoner on a rock at forty-six. This page tells the whole improbable run: the boy from Corsica who bent Europe to his will, and the story he wrote for himself while the war was still being lost.</p>
+  <p class="chips"><span class="chip">≈60 battles</span><span class="chip">16 years in power</span><span class="chip">2,281 articles of law</span><span class="chip">600,000 men into Russia</span><span class="chip">51 years of life</span></p>
+  <p class="hint">Click any heading or paragraph and the page reads itself aloud from there. Each link below opens one chapter of the story — the map, the numbers and the myths are chapters too.</p>
+ </div>
+ <svg class="crest" viewBox="0 0 120 120" role="img" aria-label="Laurel-wreathed N monogram">
+  <circle cx="60" cy="60" r="56" fill="none" stroke="var(--gold2)" stroke-width="1.4" opacity=".85"/>
+  <circle cx="60" cy="60" r="49" fill="none" stroke="var(--gold2)" stroke-width=".7" opacity=".5"/>
+  <text x="60" y="77" text-anchor="middle" font-size="52" font-weight="700" fill="var(--gold)" font-family="Georgia,serif">N</text>
+  <g fill="var(--gold2)" opacity=".9">
+   <ellipse cx="96.4" cy="81" rx="3" ry="7.5" transform="rotate(120 96.4 81)"/>
+   <ellipse cx="87" cy="92.2" rx="3" ry="7.5" transform="rotate(140 87 92.2)"/>
+   <ellipse cx="74.4" cy="99.5" rx="3" ry="7.5" transform="rotate(160 74.4 99.5)"/>
+   <ellipse cx="23.6" cy="81" rx="3" ry="7.5" transform="rotate(60 23.6 81)"/>
+   <ellipse cx="33" cy="92.2" rx="3" ry="7.5" transform="rotate(40 33 92.2)"/>
+   <ellipse cx="45.6" cy="99.5" rx="3" ry="7.5" transform="rotate(20 45.6 99.5)"/>
+  </g>
+ </svg>
+</header>
+<nav>
+ <a href="#story">Story</a> <a href="#battles">Battles</a> <a href="#people">People</a> <a href="#places">Places</a> <a href="#numbers">Numbers</a> <a href="#legacy">Legacy</a>
+</nav>
+<section id="story"><h2>The story</h2>
+
+<div class="chapter">
+<h3 id="s1"><span class="rn">I</span>The island boy</h3>
+<p data-r>Ajaccio, Corsica, 15 August 1769. <a href="#letizia">Letizia Bonaparte</a>, not yet nineteen, gives birth to her second surviving son in a modest house on the Rue Malerba and names him Napoleone. The timing is bitter: barely ten weeks earlier the island's patriots under Pasquale Paoli had been broken at Ponte Novu, and an island that Genoa had quietly sold to France the year before became, on paper, French. No one in Paris could care less.</p>
+<p data-r>The family were minor nobility of Tuscan origin with more pride than money. Father Carlo, a lawyer who had fought for the patriots and then made his peace with the new masters, rode to Versailles and talked his way into royal scholarships. There were eight surviving children in all — Joseph, Napoleone, Lucien, Élisa, Louis, Pauline, Caroline and Jérôme — a small dynasty that would one day put crowns on heads from Spain to Westphalia, and quarrel the whole way there.</p>
+<p data-r>At nine he was shipped off to school: a few months at Autun to learn proper French, then, on a crown scholarship, the military college of <a href="#g-brienne">Brienne</a>. He arrived small, poor and speaking French like a foreigner, with a name the teachers barely pronounced right. The other boys laughed. He read — Plutarch above all — he calculated, and he remembered every one of them. Schoolmates loved to tell, later, how he ran the snowball wars at Brienne like little sieges, complete with engineering.</p>
+<p data-r>He chose artillery, the one branch where mathematics counted for more than your grandfather's name. In 1784 he moved up to the École Militaire in Paris; in September 1785, aged sixteen, he walked out a second lieutenant in the artillery. He sent half his pay home to his mother and spent most of the rest on books.</p>
+</div>
+
+<div class="chapter">
+<h3 id="s2"><span class="rn">II</span>The guns</h3>
+<p data-r>Then France cuts off its king's head, and suddenly nobody asks who your grandfather was. They ask what you can do. The Revolution smashes the old army's ladder: half the officer class emigrates, and a Corsican captain who is loud, good at his job and politically flexible climbs it two rungs at a time. He even spends a fortnight under arrest in 1794 for his family's ties to Robespierre's brother, and talks his way free.</p>
+<p data-r>What he can do is artillery. In 1793 the royalist port of <a href="#toulon">Toulon</a> opens its gates to the British fleet, and the young captain arrives with the besieging Republican army just as its artillery command falls vacant. He looks at the harbour, puts his finger on the fortified promontory the British call Little Gibraltar, and says, in effect: take that, and they leave. On the night of 17 December the storming columns take it; his guns rake the anchorage; the British burn what they cannot carry and sail away. In the assault he takes a bayonet wound in the thigh. Three days later the government signs him out a brigadier general. He is twenty-four.</p>
+<p data-r>Two years later Paris tests him again. On 5 October 1795 royalist columns rise against the Convention, outnumbering the government's men by several to one, and the politician Barras hands the defence of the Tuileries to the young general he had noticed at Toulon. Napoleon stations cannon in the streets, fires a whiff of grapeshot, and the rising dissolves. Paris notices. So does he: from this day on, force in France has his address.</p>
+</div>
+
+<div class="chapter">
+<h3 id="s3"><span class="rn">III</span>Love and glory</h3>
+<p data-r>In 1796 he is given the Army of <a href="#italy">Italy</a>: some forty thousand ragged, unpaid men holding a frostbitten line in the Alps. Two days before leaving Paris he marries <a href="#josephine">Joséphine</a> de Beauharnais — a Martinique-born widow six years his senior, witty, extravagant, up to her ears in debt, who knows Paris far better than he does and whose late husband went to the guillotine. He is besotted; she is amused. Days after the wedding he rides south, and writes her letters that would embarrass a poem, and wins battles in between.</p>
+<p data-r>The campaign that follows is the one military students still trace on blackboards. Montenotte splits the Austrians from the Piedmontese so he can beat them one at a time. At Lodi a bridge taken at bayonet point leaves the soldiers calling him the little corporal; at Arcole he stands in the open under fire with a standard in his hand — half madness, half theatre, and the engravers make the most of both. Mantua starves into surrender, and by the treaty of Campo Formio in October 1797 Austria has coughed up Belgium and Lombardy while quietly pocketing Venice. He comes home at twenty-eight the most famous man in France, having paid his ragged army out of Italy's pocket.</p>
+<p data-r><a href="#egypt">Egypt</a> follows: the Directory wants him out of Paris and he wants a stage. In May 1798 some thirty-five thousand soldiers sail from Toulon together with about a hundred and sixty scholars — mathematicians, chemists, engineers and artists who will measure, draw and eventually publish an entire country. He takes Malta on the way, lands near Alexandria, and on 21 July, under the pyramids, tells his men that forty centuries are looking down on them. Cairo falls.</p>
+<p data-r>Then the sea closes. On 1 August Nelson finds the French fleet anchored in Aboukir Bay and destroys it in a single evening; a lesser man would be ruined, because the army is now a hostage at the end of a British sea lane. He tries anyway: Syria, Jaffa, plague — and a massacre of prisoners there that his biographers still argue over — and a wall at Acre his guns cannot crack. Back in Egypt he beats an Ottoman landing at Abukir, but the news from Europe is bad and getting worse. In August 1799 he leaves the army to General Kléber, slips past British cruisers, and lands in France. That same summer his engineers dig a broken slab of granite out of a fort wall near Rosetta; it will take Champollion twenty more years to read it, and Egyptology begins.</p>
+<p data-r>On 9 November 1799 — 18 Brumaire — he walks into a coup that nearly misfires in the council chamber itself: the deputies shout him down until his brother Lucien summons the grenadiers to clear the room. He walks out First Consul. He is thirty. The Directory is finished, and the century belongs to whoever can hold a sword and sign a budget. It turns out he can do both.</p>
+</div>
+
+<div class="chapter">
+<h3 id="s4"><span class="rn">IV</span>The crown</h3>
+<p data-r>What he does with power is build. Prefects to run every department from Paris. The Banque de France and a franc so steady that "solid as the franc" becomes a proverb. A Concordat with Rome to end the church war; lycées to manufacture officers and officials; the Legion of Honour for the mechanic and the marshal alike. And in 1804 the Civil Code — 2,281 articles of law written in French a citizen can actually read. The shadow side is just as deliberate: Fouché's police files, newspapers that exist at his pleasure, and in 1802 the restoration of slavery in the colonies. The man who rose on talent does not extend the favour to everyone.</p>
+<p data-r>War interrupts the building. In May 1800 he drags an army over the Great Saint Bernard pass into Italy and nearly throws it away at Marengo — caught at noon with his back to the Alps, he is saved by Desaix's counter-attack and Kellermann's cavalry. Desaix, killed in the charge, had said an hour earlier that the battle was completely lost, and that there was time to win another. He was right. Austria gives up northern Italy.</p>
+<p data-r>On 2 December 1804, in Notre-Dame, with Pope Pius VII looking on, he takes the crown from the altar and places it on his own head, then sets a smaller one on Joséphine's. A plebiscite has blessed the new Empire with millions of yes votes against a few thousand noes, and the fleurs-de-lis of the old kings have given way to golden bees. The message needs no translator: nobody gave me this.</p>
+<p data-r>Europe keeps answering. Britain has been at war again since 1803, and Russia and Austria have joined in; an army of 130,000 waits in invasion camps at Boulogne. Six hours' mastery of the Channel, he reckons, and England is his — at Trafalgar in October 1805 Nelson makes sure he never gets them, dying in the winning of the argument. So the Grande Armée swings east and does something ugly and brilliant instead: at Ulm it envelops an Austrian army that believed itself safe and takes Mack's twenty-five-odd thousand men with barely a battle. Vienna opens its gates in November.</p>
+<p data-r>Then, on 2 December 1805 — the first anniversary of the coronation — <a href="#austerlitz">Austerlitz</a>. He baits the Russo-Austrian army with a deliberately weak right flank; they take the bait and abandon the Pratzen Heights to pour into it. Through the morning mist Soult's corps climbs back onto the heights and splits the allies in two; by evening they are running across frozen fish-ponds, and the ice and the guns finish the argument. More than a third of the eighty-five thousand allies are killed, wounded or taken, against some nine thousand of his own. "Soldiers," he tells them the next day, "I am content with you." Europe learns to fear the hat, and the thousand-year-old Holy Roman Empire is quietly wound up the following summer.</p>
+</div>
+
+<div class="chapter">
+<h3 id="s5"><span class="rn">V</span>Too far</h3>
+<p data-r>Victory is a poor teacher. On 14 October 1806 the Prussian army — the legend of Frederick — is destroyed twice in one morning, on two fields twenty kilometres apart: he beats Hohenlohe at Jena while <a href="#davout">Davout</a>, with a single corps, beats the main army under the Duke of Brunswick at Auerstedt. Berlin falls within a fortnight, and the Berlin Decree launches the Continental Blockade: since he cannot beat Britain at sea, he will beat her in the shops of Europe. Prussia is stripped of nearly half her land, and a Duchy of Warsaw rises where Poland used to be.</p>
+<p data-r>Russia next. In February 1807, at Eylau, in snow, the day ends with the field covered in dead and neither side able to claim it — the first time the Grande Armée meets an opponent that will not go down. Four months later at Friedland the balance is restored, and on a raft moored in the river Niemen the two emperors carve up the map like innkeepers. <a href="#alexander">Alexander</a>, charmed out of his depth, joins the blockade of Britain. Prussia pays.</p>
+<p data-r>Spain is the mistake. In 1808 he deposes the Spanish Bourbons at Bayonne and crowns his brother Joseph in Madrid; on 2 May the city rises, and Goya paints what the firing squads do next. That summer at Baylen a whole French corps surrenders — the first great humiliation — though he comes in person that winter and retakes Madrid. But the war that follows is not battles, it is boils: guerrillas in the hills, a British army under <a href="#wellington">Wellington</a> learning its trade behind the lines of Torres Vedras, French generals winning every set-piece and losing the country behind them anyway. He would blame it at Saint Helena — "that unfortunate war destroyed me." It consumes well over two hundred thousand French soldiers in six years, and it teaches Wellington his trade.</p>
+<p data-r>At home, an heir problem. He wants an heir of his own body, and Joséphine can give him none. In December 1809 he divorces her in a public scene that leaves her fainting on the palace floor; he keeps her title, her debts and — by most accounts — her place in his heart. In April 1810 he marries <a href="#marie">Marie Louise</a>, an Austrian archduchess sent across the frontier like a treaty with a dowry of provinces, grandniece of the Marie Antoinette his revolution had guillotined. A son arrives in March 1811 — the King of Rome — and the cannon of Paris salute the cradle. The Eaglet will die in Vienna at twenty-one, an emperor who never ruled.</p>
+<p data-r>Then <a href="#russia">Russia</a>. In June 1812 some six hundred thousand men from twenty nations — French, Poles, Italians, Germans, Swiss, Austrians, even a Prussian corps — cross the Niemen. The Russians decline the decisive battle and burn their own country behind them. Smolensk burns; at Borodino on 7 September Kutuzov finally stands and fights, and the single bloodiest day of the age follows, with the butcher's bill running past seventy thousand and Bagration dying of his wounds weeks later. Napoleon holds the Imperial Guard back, enters Moscow — a city whose fires no one has ever fully explained — and sits in the Kremlin to wait for the Tsar to negotiate. The Tsar simply does not answer.</p>
+<p data-r>In late October the retreat begins, and the road home is paved with men. Hunger, typhus, Cossacks, and a cold that sinks past twenty below zero. At the Berezina in November, sappers stand chest-deep in ice-water to build the bridges that let part of the army cross, many of them dying at their posts. In Paris, while he is away, a general called Malet nearly seizes the government with forged orders, and for one surreal day nobody thinks to check them. Of the six hundred thousand, well under a hundred thousand come out.</p>
+<blockquote class="q" data-r>"From the sublime to the ridiculous is but a step."<span class="who">— on the road out of Russia, as his companions remembered it</span></blockquote>
+</div>
+
+<div class="chapter">
+<h3 id="s6"><span class="rn">VI</span>One last throw</h3>
+<p data-r>He rebuilds an army out of boys — the 1813 conscripts the veterans mock as the Marie-Louises — and beats the allies at Lützen and Bautzen in May. Then he signs an armistice that buys everyone but himself time: Austria comes in against him in August. At Dresden he thrashes them once more; at <a href="#leipzig">Leipzig</a> in October, over four days on the largest battlefield Europe has yet seen, the numbers finally catch up. A Saxon brigade changes sides in the middle of the fighting; the retreat funnels over a single bridge that is blown an hour too soon, stranding the rearguard — Józef Poniatowski, made a marshal on the 16th, drowns in the Elster on the 19th. Across the lines stands Bernadotte, once one of his own marshals, now Crown Prince of Sweden, come to help bury him.</p>
+<p data-r>1814: France invaded from every quarter. With thirty thousand men he fights the Six Days' Campaign — four victories in five days against Blücher — the finest manoeuvres of his career, men said afterwards, and entirely useless. The odds are overwhelming and the marshals can read them; Marmont marches his corps over to the allies. Paris capitulates on 31 March. At Fontainebleau in April he swallows the poison he has carried since Moscow — so his companions wrote; it fails to work — and on 20 April says goodbye to the Old Guard in the courtyard, grown men sobbing around a silent Emperor. They give him <a href="#g-elba">Elba</a>: sovereignty of an island of 224 square kilometres and twelve thousand inhabitants.</p>
+<p data-r>An emperor of one small island. He drills its National Guard, re-paves its roads, frets over its iron mines — and watches the sea. On the mainland, the restored king manages to make the old regime look careless again in under a year, and at Vienna the allies squabble over loot. In February 1815 he slips past the British cruisers with about a thousand men, lands at Golfe-Juan on 1 March, and walks north by the mountain road. At Laffrey a battalion sent to arrest him halts; he opens his grey coat: "If there is a soldier here who wants to kill his Emperor, here I am." So the story goes — the battalion cheers instead. Ney, who had sworn to bring him back in an iron cage, changes sides on the road, and the king runs.</p>
+<p data-r>For a hundred days the impossible holds. The Congress had declared him an outlaw on 13 March, while he was still walking; he answers with a liberal constitution drafted by Benjamin Constant, promises of peace — and 123,000 men for the Army of the North. He strikes first, aiming to split Wellington from Blücher before they can join: on 16 June he breaks the Prussians at Ligny while Ney fights Wellington to a standstill at Quatre Bras. But Ligny does not break Blücher in two, d'Erlon's corps spends the afternoon marching uselessly between the two battlefields, and Blücher retreats towards Wavre — close enough to come back. Two armies stand unjoined but within reach: the one thing he set out to prevent.</p>
+<p data-r>Then comes a wet Sunday in June — 18 June 1815 — on a muddy ridge south of Brussels, by a tavern called <a href="#waterloo">Waterloo</a>. The rain has soaked the ground all night, so he waits until nearly noon, and the Prussians use the hours to march. Hougoumont burns and holds; d'Erlon's great columns are shredded by artillery and cavalry; Ney charges with the horse alone, wave after wave without infantry support, and the allied squares hold. La Haye Sainte falls in the late afternoon; Bülow's Prussians hammer at Plancenoit in his rear; and at last he commits the Guard. Five battalions go up the slope, take a point-blank volley from Maitland's Foot Guards, waver, and go back down. <em>La Garde recule</em> runs along the line — the Guard, which never retreats, retreats — and the whole army dissolves behind it. Some forty thousand Frenchmen are dead, wounded, taken or missing by nightfall, against about twenty-four thousand allies. "The nearest-run thing you ever saw in your life," Wellington calls it.</p>
+<p data-r>He rides back to Paris and on 22 June abdicates in favour of his four-year-old son. Flight to America is the plan; the Royal Navy is the obstacle. On 15 July he goes aboard HMS Bellerophon and writes to the Prince Regent that he comes, like Themistocles, to sit at the British hearth. At Plymouth crowds row out for hours just to watch him pace the deck. The Admiralty's answer to Themistocles is an island.</p>
+</div>
+
+<div class="chapter">
+<h3 id="s7"><span class="rn">VII</span>The rock</h3>
+<p data-r><a href="#g-helena">Saint Helena</a>: a volcanic rock sixteen kilometres long in the South Atlantic, 1,900 kilometres of open water to Africa and weeks of sailing to Brazil. Wind, rats, a suspicious governor, and endless ocean. The governor, Hudson Lowe, was born in the same year as his prisoner, and the two men fight a war of paperwork from day one: London insists the Emperor of the French answer to plain "General Bonaparte", and the prisoner stops coming out of the house.</p>
+<p data-r>The garrison numbers a couple of thousand soldiers with a standing squadron of cruisers — a force to hold one unwell man in a damp wooden house called Longwood, where the walls sweat and the rats patrol. He begins at a pavilion borrowed from a family called Balcombe, whose teenage daughter Betsy he teases unmercifully, and moves into the mould of Longwood before the year is out.</p>
+<p data-r>With no armies left, he fights for his own legend, dictating to Las Cases, to Montholon, to Gourgaud, to Bertrand — the version of himself he wants you to believe: the child of the Revolution slandered by jealous kings, the friend of peace betrayed into war. He gardens, argues, plays chess, reads Corneille aloud, quarrels with his keepers and notes every ship on the horizon. When Las Cases publishes the Memorial in 1823, Europe buys it like scripture, and Romanticism gets its martyr.</p>
+<p data-r>The body gives out before the mind. From 1819 the stomach pains come; by the spring of 1821 he is bedridden. He makes his will — servants provided for, his mother remembered, and one last provocation: ten thousand francs for an officer who had once tried to assassinate Wellington, approved in writing as if the attempt had been made on himself. On 5 May 1821, at about ten to six in the evening, he dies, aged 51. The last words Montholon reports are: France… the army… head of the army… Joséphine. The autopsy finds an ulcerated stomach and cancer; two centuries later, a theory about arsenic in the wallpaper will make better headlines than medicine.</p>
+<blockquote class="q" data-r>"My true glory is not forty battles won — Waterloo erases the memory of so many victories. What nothing will destroy, what will live forever, is my Civil Code."<span class="who">— dictating at Saint Helena, 1815–21</span></blockquote>
+<p data-r>Lowe insists the headstone say only "Napoleon Bonaparte"; the companions refuse; so the slab in the Geranium Valley carries no name at all. In 1840 France comes back for him — the frigate Belle-Poule, a coffin carried through Paris snow, and a tomb of red Finnish quartzite set under the golden dome of Les Invalides, where it still lies.</p>
+<p data-r>He lost the war. He did remarkably well with the story.</p>
+</div>
+</section>
+<section id="battles"><h2>Battles</h2>
+<p data-r>Twelve fields, from a Mediterranean harbour to a muddy ridge in Belgium. Gold means he won, red means he lost, blue means nobody really did. Click any card to hear it.</p>
+
+<article class="bcard reveal">
+ <header><h3 id="toulon">Toulon</h3><span class="yr">1793</span><span class="badge v">Victory</span><span class="scale">Republican France vs Britain, Spain &amp; royalists</span></header>
+ <p class="leadp" data-r>A royalist navy town opens its gates to the Royal Navy, and a nobody of a captain is sent to sort out its artillery.</p>
+ <div class="rows">
+  <p data-r><span class="lab">Ground</span>A harbour ringed by heights, its anchorage covered by one fortified promontory — "Little Gibraltar".</p>
+  <p data-r><span class="lab">Plan</span>Seize the point from which guns could hit the fleet.</p>
+  <p data-r><span class="lab">Turn</span>The fort there fell in a night assault, and the British withdrew, burning what they could not carry.</p>
+ </div>
+ <p class="why" data-r><b>Why it mattered</b> — a captain of twenty-four signed out a brigadier general before the year ended.</p>
+</article>
+
+<article class="bcard reveal">
+ <header><h3 id="italy">Italy</h3><span class="yr">1796–97</span><span class="badge v">Victory</span><span class="scale">France vs Austria &amp; Piedmont-Sardinia</span></header>
+ <p class="leadp" data-r>A frostbitten army of forty thousand, two enemies who outnumber it — and a plan to make them fight separately.</p>
+ <div class="rows">
+  <p data-r><span class="lab">Ground</span>Mountain passes and river crossings between the two armies.</p>
+  <p data-r><span class="lab">Plan</span>Get between the enemies and beat one at a time.</p>
+  <p data-r><span class="lab">Turn</span>Montenotte split them; Lodi and Arcole made the legend; Rivoli broke Austria's attempt to relieve Mantua.</p>
+ </div>
+ <p class="why" data-r><b>Why it mattered</b> — France proved it could beat Austria on its own ground, and the army paid itself out of Italian taxes.</p>
+</article>
+
+<article class="bcard reveal">
+ <header><h3 id="egypt">Egypt &amp; Syria</h3><span class="yr">1798–1801</span><span class="badge m">Mixed</span><span class="scale">France vs the Mamluks &amp; Ottomans; Britain at sea</span></header>
+ <p class="leadp" data-r>An army carried east to threaten India — with a university in its baggage train.</p>
+ <div class="rows">
+  <p data-r><span class="lab">Ground</span>Desert and the Nile; the fleet as the army's only lifeline.</p>
+  <p data-r><span class="lab">Plan</span>Threaten Britain's route to India, and found a colony of science.</p>
+  <p data-r><span class="lab">Turn</span>Nelson destroyed the fleet at Aboukir Bay, stranding the army; the siege of Acre failed; the rest was arithmetic.</p>
+ </div>
+ <p class="why" data-r><b>Why it mattered</b> — a defeat that paid off as publicity: the scholars' Description de l'Égypte outlived the whole campaign.</p>
+</article>
+
+<article class="bcard reveal">
+ <header><h3 id="marengo">Marengo</h3><span class="yr">14 June 1800</span><span class="badge v">Victory</span><span class="scale">France vs Austria</span></header>
+ <p class="leadp" data-r>A battle lost at noon and won by seven in the evening.</p>
+ <div class="rows">
+  <p data-r><span class="lab">Ground</span>A flat plain near Alessandria, with his own army pinned against the Alps.</p>
+  <p data-r><span class="lab">Plan</span>Surprise the Austrians before they could concentrate.</p>
+  <p data-r><span class="lab">Turn</span>The surprise failed, and the battle nearly followed it; Desaix's returning division and Kellermann's horsemen overturned the day. Desaix died in the charge.</p>
+ </div>
+ <p class="why" data-r><b>Why it mattered</b> — it saved the young Consulate's prestige, and Austria quit northern Italy.</p>
+</article>
+
+<article class="bcard reveal">
+ <header><h3 id="austerlitz">Austerlitz</h3><span class="yr">2 Dec 1805</span><span class="badge v">Victory</span><span class="scale">≈68,000 French vs ≈85,000 allies</span></header>
+ <p class="leadp" data-r>One year to the day after the coronation: the masterpiece, fought by three emperors.</p>
+ <div class="rows">
+  <p data-r><span class="lab">Ground</span>The Pratzen Heights, wrapped in morning mist.</p>
+  <p data-r><span class="lab">Plan</span>Feign weakness on the right and let the allies come down onto it.</p>
+  <p data-r><span class="lab">Turn</span>The allies left the heights to attack it, and Soult climbed up and split them.</p>
+ </div>
+ <p class="why" data-r><b>Why it mattered</b> — the Third Coalition broke, Austria signed within weeks, and the battle became the one every staff college still teaches.</p>
+</article>
+
+<article class="bcard reveal">
+ <header><h3 id="jena">Jena–Auerstedt</h3><span class="yr">14 Oct 1806</span><span class="badge v">Victory</span><span class="scale">France vs Prussia</span></header>
+ <p class="leadp" data-r>Two battles in one morning, twenty kilometres apart — and the Prussian army loses both.</p>
+ <div class="rows">
+  <p data-r><span class="lab">Ground</span>Thuringian plateau, fog, two separate fields.</p>
+  <p data-r><span class="lab">Plan</span>Destroy the Prussian army before Russia could intervene.</p>
+  <p data-r><span class="lab">Turn</span>He beat Hohenlohe at Jena while Davout's single corps beat the main army at Auerstedt.</p>
+ </div>
+ <p class="why" data-r><b>Why it mattered</b> — Berlin in a fortnight, the Continental Blockade imposed on Europe, Prussia stripped of half its lands.</p>
+</article>
+
+<article class="bcard reveal">
+ <header><h3 id="eylau">Eylau &amp; Friedland</h3><span class="yr">1807</span><span class="badge m">Mixed</span><span class="scale">France vs Russia (&amp; Prussia)</span></header>
+ <p class="leadp" data-r>A frozen draw in February, a decisive win in June — and a raft on the Niemen between the two.</p>
+ <div class="rows">
+  <p data-r><span class="lab">Ground</span>East Prussian snow, then the river bank at Friedland.</p>
+  <p data-r><span class="lab">Plan</span>One more victory, then terms.</p>
+  <p data-r><span class="lab">Turn</span>At Eylau neither side could claim the field; at Friedland the Russian army was driven against the river and broken.</p>
+ </div>
+ <p class="why" data-r><b>Why it mattered</b> — Tilsit: the Tsar became a partner, Prussia became a punishment, and Europe was carved up like an innkeeper's bill.</p>
+</article>
+
+<article class="bcard reveal">
+ <header><h3 id="wagram">Wagram</h3><span class="yr">5–6 July 1809</span><span class="badge v">Victory</span><span class="scale">≈160,000 French vs ≈140,000 Austrians</span></header>
+ <p class="leadp" data-r>The biggest battle Europe had yet seen — and proof that the Grande Armée could bleed.</p>
+ <div class="rows">
+  <p data-r><span class="lab">Ground</span>The Marchfeld plain across the Danube from Vienna.</p>
+  <p data-r><span class="lab">Plan</span>After the first defeat at Aspern-Essling, come back over the river in overwhelming force.</p>
+  <p data-r><span class="lab">Turn</span>Two days of frontal slugging; by the evening of the second day the Austrian centre broke.</p>
+ </div>
+ <p class="why" data-r><b>Why it mattered</b> — Austria signed, but the butcher's bill on both sides together passed seventy thousand.</p>
+</article>
+
+<article class="bcard reveal">
+ <header><h3 id="spain">Spain</h3><span class="yr">1808–14</span><span class="badge d">Defeat</span><span class="scale">France vs Spain, Portugal &amp; Britain</span></header>
+ <p class="leadp" data-r>A change of kings that set the country on fire.</p>
+ <div class="rows">
+  <p data-r><span class="lab">Ground</span>Mountains and poor roads; a hostile population that would not quit.</p>
+  <p data-r><span class="lab">Plan</span>A quick change of kings, then move on.</p>
+  <p data-r><span class="lab">Turn</span>A revolt, guerrillas and Wellington made it a six-year wound.</p>
+ </div>
+ <p class="why" data-r><b>Why it mattered</b> — over two hundred thousand French soldiers consumed, and "the Spanish ulcer" that never healed.</p>
+</article>
+
+<article class="bcard reveal">
+ <header><h3 id="russia">Russia</h3><span class="yr">1812</span><span class="badge d">Defeat</span><span class="scale">≈600,000 in; well under 100,000 out</span></header>
+ <p class="leadp" data-r>The largest army Europe had ever seen goes east and does not come back.</p>
+ <div class="rows">
+  <p data-r><span class="lab">Ground</span>Vast distance; a country that burned itself behind its retreating army.</p>
+  <p data-r><span class="lab">Plan</span>One great victory, then terms.</p>
+  <p data-r><span class="lab">Turn</span>Borodino — some 130,000 French against some 120,000 Russians — was bloody, not decisive, and Moscow brought no peace.</p>
+ </div>
+ <p class="why" data-r><b>Why it mattered</b> — the myth of invincibility died in the snow, and every throne he had built began to wobble.</p>
+</article>
+
+<article class="bcard reveal">
+ <header><h3 id="leipzig">Leipzig</h3><span class="yr">16–19 Oct 1813</span><span class="badge d">Defeat</span><span class="scale">≈200,000 French vs ≈330,000 allies</span></header>
+ <p class="leadp" data-r>The Battle of the Nations: four days, half a million men, one bridge.</p>
+ <div class="rows">
+  <p data-r><span class="lab">Ground</span>A city crossed by rivers, with limited ways out.</p>
+  <p data-r><span class="lab">Plan</span>Beat the allies before they could combine.</p>
+  <p data-r><span class="lab">Turn</span>They combined; a Saxon brigade defected mid-battle; the single bridge over the Elster was blown an hour too soon.</p>
+ </div>
+ <p class="why" data-r><b>Why it mattered</b> — Germany was lost, and Poniatowski, a marshal for one week, drowned in the retreat.</p>
+</article>
+
+<article class="bcard reveal">
+ <header><h3 id="waterloo">Waterloo</h3><span class="yr">18 June 1815</span><span class="badge d">Defeat</span><span class="scale">≈73,000 French vs ≈68,000 allies + Prussians</span></header>
+ <p class="leadp" data-r>One wet Sunday in June, on a ridge south of Brussels.</p>
+ <div class="rows">
+  <p data-r><span class="lab">Ground</span>A muddy ridge with two fortified farms, Hougoumont and La Haye Sainte.</p>
+  <p data-r><span class="lab">Plan</span>Break Wellington before the Prussians could arrive.</p>
+  <p data-r><span class="lab">Turn</span>The ridge held, Blücher arrived, the Guard failed.</p>
+ </div>
+ <p class="why" data-r><b>Why it mattered</b> — the Empire ended in an afternoon: "the nearest-run thing you ever saw in your life."</p>
+</article>
+</section>
+
+<section id="people"><h2>Characters</h2>
+
+<div class="pgrid">
+<article class="pcard reveal">
+ <h3 id="letizia">Letizia<span class="role"> the mother</span></h3>
+ <p data-r>Strict, careful with money, and never fully convinced the good times would last. She raised her children on short rations and long lessons, and when the thrones started arriving she is said to have gone on counting the silver. She outlived him by fifteen years — having, by most accounts, spent them expecting the fall.</p>
+</article>
+<article class="pcard reveal">
+ <h3 id="josephine">Joséphine<span class="role"> the love</span></h3>
+ <p data-r>Charming, extravagant, six years older, a widow of the guillotine who knew Paris better than he ever would. She could not give him an heir, so in 1809 he divorced her in a public scene that left her fainting on the floor; he kept her title, her debts and — by most accounts — her place in his heart. She died at Malmaison in May 1814, with the victorious Tsar coming to call.</p>
+</article>
+<article class="pcard reveal">
+ <h3 id="marie">Marie Louise<span class="role"> the alliance</span></h3>
+ <p data-r>An Austrian archduchess handed across the frontier at eighteen, grandniece of the guillotined queen, mother of the King of Rome. When the Empire fell she took the son, took Parma, took a new favourite — and never once answered his letters from Saint Helena.</p>
+</article>
+<article class="pcard reveal">
+ <h3 id="marshals">The marshals<span class="role"> the sword arm</span></h3>
+ <p data-r>Berthier, the indispensable chief of staff, who turned Napoleonic scrawl into orders — and fell from a Bavarian window in June 1815, to this day unexplained. Soult, the organiser. Masséna, the "dear child of victory", gone grey and greedy in Spain. Lannes, the friend, mortally wounded at Essling. Twenty-six names in all; they won him Europe and, one by one, helped to take it back.</p>
+</article>
+<article class="pcard reveal">
+ <h3 id="ney">Ney<span class="role"> the bravest</span></h3>
+ <p data-r>A cooper's son who rose to command the rearguard out of Russia — "the last Frenchman of the Grand Army". In 1815 he promised the Bourbons he would bring Napoleon back in an iron cage; days later he had changed uniforms. At Waterloo he had horses killed under him until he led the last charges on foot. The Restoration shot him in the Luxembourg Gardens in December 1815; the story goes that he gave the firing party its own order.</p>
+</article>
+<article class="pcard reveal">
+ <h3 id="murat">Murat<span class="role"> the horseman</span></h3>
+ <p data-r>An innkeeper's son with cavalry genius and a tailor's budget, who married Napoleon's sister Caroline and took the throne of Naples. In 1814 he saved his crown by changing sides; in 1815 he gambled it back and lost. Cornered at Pizzo that October, he is said to have faced the firing squad opening his own coat: "Aim for the heart — spare my face."</p>
+</article>
+<article class="pcard reveal">
+ <h3 id="davout">Davout<span class="role"> the iron one</span></h3>
+ <p data-r>The only marshal who went through the wars without losing a battle — he beat the main Prussian army at Auerstedt with a single corps. Hard on his men, harder on himself, incorruptible when half the court was selling. Hamburg's iron governor in 1813, War Minister in the last hundred days.</p>
+</article>
+<article class="pcard reveal">
+ <h3 id="eugene">Eugène de Beauharnais<span class="role"> the stepson</span></h3>
+ <p data-r>Joséphine's son, a viceroy of Italy at twenty-three, who commanded the Army of Italy creditably and marched the survivors out of Russia with his reputation intact. One of the very few around the Emperor who never intrigued. The crown of Sweden descends from him today, through his daughter Josephine.</p>
+</article>
+<article class="pcard reveal">
+ <h3 id="talleyrand">Talleyrand<span class="role"> the turncoat</span></h3>
+ <p data-r>Lame bishop, diplomat, survivor: he served the old monarchy, the Revolution, the Directory, Napoleon and the restored Bourbons, and outlived them all. He ran French diplomacy for six years, then quietly sold the Allies their way back in. Napoleon called him "shit in a silk stocking"; Talleyrand, hearing one of the Emperor's tantrums, murmured: "What a pity that so great a man should be so ill-bred."</p>
+</article>
+<article class="pcard reveal">
+ <h3 id="fouche">Fouché<span class="role"> the police</span></h3>
+ <p data-r>A regicide who voted for the king's death and then ran the files on everyone — including, especially, his master. Minister of Police for most of two regimes, he knew where every body was buried. Napoleon needed him and despised him in roughly equal measure; in the end Fouché served the Restoration too.</p>
+</article>
+<article class="pcard reveal">
+ <h3 id="alexander">Alexander I<span class="role"> the tsar</span></h3>
+ <p data-r>Friend at Tilsit, stone wall in 1812. Mystical, charming, unreadable: he flirted with Napoleon's whole worldview, then refused every letter from Moscow and let winter fight for Russia. He rode into Paris in 1814 as the "liberator of Europe" and died suddenly in 1825, at forty-seven, leaving a throne and a mystery.</p>
+</article>
+<article class="pcard reveal">
+ <h3 id="louis">Louis XVIII<span class="role"> the king</span></h3>
+ <p data-r>Took the throne in 1814, fled in 1815, came back after Waterloo. Brother of the executed king, gouty and patient, he granted a real Charter of liberties and still misjudged the mood of France badly enough to spend the Hundred Days packing his bags in Ghent.</p>
+</article>
+<article class="pcard reveal">
+ <h3 id="wellington">Wellington<span class="role"> the rock</span></h3>
+ <p data-r>Patient British master of defence. Made his name in India, learned in Portugal to choose ground the way a chess player chooses openings: reverse slopes, fortified farms, infantry that held. He saw off most of the French commanders sent against him in Iberia, and after 1815 spent the rest of a long life — Prime Minister among other things — being asked about one afternoon in June.</p>
+</article>
+<article class="pcard reveal">
+ <h3 id="blucher">Blücher<span class="role"> the hammer</span></h3>
+ <p data-r>Old, fierce Prussian who kept his word at Waterloo. Seventy-two years old that June, hating Napoleon both professionally and personally, ridden down at Ligny — and remounted and marched north anyway, having told Wellington he would come. Without his arrival at dusk, the ridge fails.</p>
+</article>
+<article class="pcard reveal">
+ <h3 id="kutuzov">Kutuzov<span class="role"> the fox</span></h3>
+ <p data-r>One-eyed, fat, cunning, a courtier-general the court had written off. He traded space for time all the summer of 1812 and counselled giving up Moscow: "the loss of Moscow is not the loss of Russia." He shepherded the Grande Armée out of existence and died in the spring of 1813, just as the war turned.</p>
+</article>
+<article class="pcard reveal">
+ <h3 id="metternich">Metternich<span class="role"> the spider</span></h3>
+ <p data-r>Austrian chancellor, marriage-broker of Europe, architect of the balance of power. He told Napoleon to his face at Dresden in 1813 that the game was up, then spent the autumn assembling the coalition that proved it. He arranged the marriage to Marie Louise and the Congress of Vienna, and for him Napoleon was never a man — only a fever to be managed.</p>
+</article>
+<article class="pcard reveal">
+ <h3 id="lascases">Las Cases<span class="role"> the memorialist</span></h3>
+ <p data-r>Ex-naval officer, senator, and volunteer for exile. On Saint Helena he kept the notebooks that became the Memorial — the single most successful book of romantic martyrdom ever published. When the governor caught him smuggling out a letter in 1816 and expelled him, it cost him the island and gave the world the legend.</p>
+</article>
+<article class="pcard reveal">
+ <h3 id="lowe">Hudson Lowe<span class="role"> the jailer</span></h3>
+ <p data-r>Born in 1769 — the same year as his prisoner — a solid soldier with an impossible job. He insisted the Emperor of the French be styled plain "General Bonaparte"; the prisoner stopped coming out of the house. London thought him dutiful, the garrison thought him tiresome, and history still splits between "a bureaucrat doing his duty" and "the man who killed Napoleon slowly". Neither is quite fair.</p>
+</article>
+</div>
+</section>
+<section id="places"><h2>Geography</h2>
+
+<div class="mapwrap reveal">
+<svg viewBox="0 0 640 400" role="img" aria-label="Stylised map of Napoleon's campaigns: places and routes from Corsica to Moscow to Saint Helena">
+ <rect x="0" y="0" width="640" height="400" rx="10" fill="var(--sea)"/>
+ <g class="mgrid">
+  <line x1="80" y1="0" x2="80" y2="400"/><line x1="160" y1="0" x2="160" y2="400"/><line x1="240" y1="0" x2="240" y2="400"/><line x1="320" y1="0" x2="320" y2="400"/><line x1="400" y1="0" x2="400" y2="400"/><line x1="480" y1="0" x2="480" y2="400"/><line x1="560" y1="0" x2="560" y2="400"/>
+  <line x1="0" y1="80" x2="640" y2="80"/><line x1="0" y1="160" x2="640" y2="160"/><line x1="0" y1="240" x2="640" y2="240"/><line x1="0" y1="320" x2="640" y2="320"/>
+ </g>
+ <text class="sealab" x="26" y="190" transform="rotate(-90 26 190)">ATLANTIC OCEAN</text>
+ <text class="sealab" x="330" y="322">MEDITERRANEAN</text>
+ <text class="sealab" x="215" y="35">NORTH SEA</text>
+ <defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--red)"/></marker>
+  <marker id="arrg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--gold2)"/></marker>
+ </defs>
+ <path class="route" d="M131,118 C150,135 185,150 217,163" marker-end="url(#arr)"/>
+ <path class="route" d="M176,193 C240,250 330,290 496,361" marker-end="url(#arr)"/>
+ <path class="route" d="M259,87 L422,42 L506,41 L554,31 L577,28" marker-end="url(#arr)"/>
+ <path class="route ret" d="M577,34 L506,47 L458,60 L422,48 L360,70 L280,79"/>
+ <path class="route gold" d="M232,197 L163,199 L173,165 L162,158 L131,118" marker-end="url(#arrg)"/>
+ <text class="rlab" x="196" y="166" text-anchor="middle">Italy 1796–97</text>
+ <text class="rlab" x="280" y="262" text-anchor="middle">1798 → Egypt</text>
+ <text class="rlab" x="350" y="52" text-anchor="middle">1812 — the advance</text>
+ <text class="rlab" x="330" y="90" text-anchor="middle">1812 — the retreat</text>
+ <text class="rlab" x="200" y="185" text-anchor="middle">1815 — the return</text>
+ <g class="inset">
+  <rect x="14" y="300" width="178" height="88" rx="10"/>
+  <circle cx="52" cy="344" r="30" fill="none" stroke="var(--gold2)" stroke-dasharray="4 4"/>
+  <circle cx="52" cy="344" r="4" fill="var(--red)"/>
+  <text x="92" y="338" font-size="12">Saint Helena</text>
+  <text x="92" y="356" font-size="10.5" fill="var(--mut)">1815–1821 · exile II</text>
+  <text x="92" y="372" font-size="10.5" fill="var(--mut)">≈6,000 km from France</text>
+ </g>
+ <g class="legend" transform="translate(12,12)" font-size="11">
+  <rect width="180" height="84" rx="8"/>
+  <g transform="translate(10,16)"><line x1="0" y1="0" x2="26" y2="0" class="route"/><text x="32" y="3">Campaigns, 1796–1812</text></g>
+  <g transform="translate(10,34)"><line x1="0" y1="0" x2="26" y2="0" class="route ret"/><text x="32" y="3">Retreat, 1812</text></g>
+  <g transform="translate(10,52)"><line x1="0" y1="0" x2="26" y2="0" class="route gold"/><text x="32" y="3">The return, 1815</text></g>
+  <g transform="translate(10,70)"><circle cx="13" cy="-3" r="4" class="pin-dot" fill="var(--red)"/><text x="32" y="0">Key places</text></g>
+ </g>
+ <g class="pin" transform="translate(212,208)"><title>Ajaccio — birthplace, 1769</title><circle r="5"/><text x="0" y="18" text-anchor="middle">Ajaccio</text></g>
+ <g class="pin" transform="translate(131,118)"><title>Paris — capital: coup, coronation, abdication, tomb</title><circle r="6"/><text x="8" y="4">Paris</text></g>
+ <g class="pin" transform="translate(176,193)"><title>Toulon — 1793: the making of a general</title><circle r="5"/><text x="0" y="17" text-anchor="middle">Toulon</text></g>
+ <g class="pin" transform="translate(145,152)"><title>Brienne — military school, 1779–84</title><circle r="5"/><text x="0" y="17" text-anchor="middle">Brienne</text></g>
+ <g class="pin" transform="translate(109,92)"><title>London — the enemy island, war 1793–1815</title><circle r="5"/><text x="-8" y="16" text-anchor="end">London</text></g>
+ <g class="pin" transform="translate(154,86)"><title>Brussels</title><circle r="4"/><text x="8" y="-4">Brussels</text></g>
+ <g class="pin" transform="translate(157,95)"><title>Waterloo — 18 June 1815: the last battle</title><circle r="5"/><text x="8" y="15">Waterloo</text></g>
+ <g class="pin" transform="translate(55,227)"><title>Madrid — Spain: the ulcer, 1808–14</title><circle r="5"/><text x="8" y="4">Madrid</text></g>
+ <g class="pin" transform="translate(217,163)"><title>Milan — the Italian campaign, 1796–97</title><circle r="5"/><text x="8" y="-2">Milan</text></g>
+ <g class="pin" transform="translate(303,128)"><title>Vienna — Habsburg capital; Marie Louise, Wagram</title><circle r="5"/><text x="-8" y="14" text-anchor="end">Vienna</text></g>
+ <g class="pin" transform="translate(315,115)"><title>Austerlitz — 2 December 1805: the masterpiece</title><circle r="5"/><text x="8" y="4">Austerlitz</text></g>
+ <g class="pin" transform="translate(259,87)"><title>Leipzig — October 1813: the Battle of the Nations</title><circle r="5"/><text x="0" y="17" text-anchor="middle">Leipzig</text></g>
+ <g class="pin" transform="translate(272,68)"><title>Berlin — taken October 1806</title><circle r="5"/><text x="8" y="4">Berlin</text></g>
+ <g class="pin" transform="translate(163,199)"><title>Golfe-Juan — landing, 1 March 1815</title><circle r="4"/><text x="-8" y="-6" text-anchor="end">Golfe-Juan</text></g>
+ <g class="pin" transform="translate(232,197)"><title>Elba — exile I, 1814–15</title><circle r="5"/><text x="8" y="4">Elba</text></g>
+ <g class="pin" transform="translate(320,285)"><title>Malta — taken en route, June 1798</title><circle r="3.5"/><text x="6" y="4" font-size="11">Malta</text></g>
+ <g class="pin" transform="translate(422,42)"><title>Vilnius — the Niemen crossing, June 1812</title><circle r="4"/><text x="0" y="20" text-anchor="middle">Vilnius</text></g>
+ <g class="pin" transform="translate(506,41)"><title>Smolensk — August 1812</title><circle r="4"/><text x="0" y="-9" text-anchor="middle">Smolensk</text></g>
+ <g class="pin" transform="translate(554,31)"><title>Borodino — 7 September 1812: the bloodiest day</title><circle r="4"/><text x="0" y="-9" text-anchor="middle">Borodino</text></g>
+ <g class="pin" transform="translate(577,28)"><title>Moscow — September–October 1812</title><circle r="6"/><text x="0" y="20" text-anchor="middle">Moscow</text></g>
+ <g class="pin" transform="translate(496,361)"><title>Cairo — Egypt, July 1798</title><circle r="5"/><text x="-8" y="-6" text-anchor="end">Cairo</text></g>
+</svg>
+<p class="mapnote">Stylised, roughly to scale — hover a dot for what happened there. Saint Helena is drawn as an inset, because it belongs to a different ocean altogether.</p>
+</div>
+
+<div class="pgrid">
+<article class="pcard reveal">
+ <h3 id="g-corsica">Corsica</h3>
+ <p data-r>Mountainous Mediterranean island and his birthplace — sold to France by Genoa in 1768 and only just conquered when he was born. He grew up speaking Italian at home and dreaming of Corsican independence: Paoli was the hero before the Republic was.</p>
+</article>
+<article class="pcard reveal">
+ <h3 id="g-brienne">Brienne</h3>
+ <p data-r>Small town east of Paris with his military school — five winters of thin soup, cold classrooms and classmates laughing at his accent, plus a mathematics master who marked him out for the artillery.</p>
+</article>
+<article class="pcard reveal">
+ <h3 id="g-paris">Paris</h3>
+ <p data-r>The stage: the École Militaire, the grapeshot of 1795, the coronation, two abdications and a funeral — under the golden dome of Les Invalides, where he still lies.</p>
+</article>
+<article class="pcard reveal">
+ <h3 id="g-europe">The continent</h3>
+ <p data-r>His wars stretched from Madrid to Moscow. Distance, supply and British sea power set the limits — he never found a way to argue with any of the three.</p>
+</article>
+<article class="pcard reveal">
+ <h3 id="g-elba">Elba</h3>
+ <p data-r>Island off Italy, 224 square kilometres and twelve thousand subjects — close enough to escape from. He left it better run than he found it: roads re-paved, mines organised, a little army drilled.</p>
+</article>
+<article class="pcard reveal">
+ <h3 id="g-helena">Saint Helena</h3>
+ <p data-r>South Atlantic rock, far off Africa and off this map. Not close enough to anything — which was, of course, the entire point.</p>
+</article>
+</div>
+</section>
+
+<section id="numbers"><h2>Numbers</h2>
+<h3 id="n-score">The scoreboard</h3>
+<p data-r>What sixty-odd battles, one code and one island of exile add up to. Every figure here is the standard estimate from general histories; historians argue at the edges, and the page says so when they do.</p>
+<div class="sgrid">
+ <div class="stat reveal"><p data-r><span class="num" data-n="60">0</span>battles commanded — of which somewhere between six and ten were defeats, depending where you draw the line</p></div>
+ <div class="stat reveal"><p data-r><span class="num" data-n="2281">0</span>articles in the Civil Code of 1804, written in French a citizen could actually read</p></div>
+ <div class="stat reveal"><p data-r><span class="num" data-n="600000" data-suf="+">0</span>men marched into Russia in June 1812 — well under 100,000 came out</p></div>
+ <div class="stat reveal"><p data-r><span class="num" data-n="120" data-pre="≈">0</span>bicornes said to have been made for him over the years; one of the last sold for nearly two million euros</p></div>
+ <div class="stat reveal"><p data-r><span class="num" data-n="51">0</span>years of life — sixteen of them at the top of Europe, the last six on a rock in the South Atlantic</p></div>
+ <div class="stat reveal"><p data-r><span class="num">3.5–6M</span>dead across the Napoleonic Wars, all sides, soldiers and civilians together — estimates vary</p></div>
+</div>
+
+<h3 id="n-dates">Key dates</h3>
+<div class="scrollx reveal">
+<table>
+ <thead><tr><th>Date</th><th>Event</th></tr></thead>
+ <tbody>
+  <tr><td>1769</td><td>Born in Ajaccio, Corsica, on 15 August.</td></tr>
+  <tr><td>1785</td><td>Commissioned into the artillery at sixteen.</td></tr>
+  <tr><td>1793</td><td>Toulon: from captain to brigadier general in one winter.</td></tr>
+  <tr><td>1796</td><td>Marries Joséphine; the Italian campaign.</td></tr>
+  <tr><td>1798</td><td>Egypt: the Pyramids won, the fleet lost.</td></tr>
+  <tr><td>1799</td><td>First Consul after 18 Brumaire, aged thirty.</td></tr>
+  <tr><td>1804</td><td>The Civil Code; Emperor, crowned on 2 December.</td></tr>
+  <tr><td>1805</td><td>Trafalgar lost, Austerlitz won.</td></tr>
+  <tr><td>1806</td><td>Jena–Auerstedt; Berlin; the Continental Blockade.</td></tr>
+  <tr><td>1807</td><td>Tilsit on the Niemen with Tsar Alexander.</td></tr>
+  <tr><td>1809</td><td>Wagram; divorce from Joséphine in December.</td></tr>
+  <tr><td>1811</td><td>A son: the King of Rome, born 20 March.</td></tr>
+  <tr><td>1812</td><td>Russia: in with 600,000, out with a fraction.</td></tr>
+  <tr><td>1813</td><td>Leipzig, the Battle of the Nations.</td></tr>
+  <tr><td>1814</td><td>Abdication; exile to Elba.</td></tr>
+  <tr><td>1815</td><td>The Hundred Days; Waterloo on 18 June.</td></tr>
+  <tr><td>1821</td><td>Dies on Saint Helena, 5 May.</td></tr>
+  <tr><td>1840</td><td>Return of the ashes; the tomb at Les Invalides.</td></tr>
+ </tbody>
+</table>
+</div>
+<p data-r>Seventy-one years from island birth to state funeral — sixteen of them spent at the centre of the world, and the rest spent explaining how.</p>
+
+<h3 id="n-myths">Myths, busted</h3>
+<div class="mgrid">
+ <div class="myth reveal"><p data-r><b>Myth.</b> He was tiny — that is why they called him "the little corporal". <b>Reality.</b> About 1.69 metres, bang on average for a Frenchman of his day. "Little corporal" was his soldiers' term of endearment after Lodi; the dwarf came later, from London's cartoonists, who shrank him for propaganda and never stopped.</p></div>
+ <div class="myth reveal"><p data-r><b>Myth.</b> At Waterloo the Guard answered surrender demands with "The Guard dies, it does not surrender." <b>Reality.</b> The words first turn up in print years later. A rival version says his actual reply was a single rude word. What is certain: the Guard was beaten back, and Cambronne lived to argue about it for thirty years.</p></div>
+ <div class="myth reveal"><p data-r><b>Myth.</b> The hand tucked in the waistcoat means he was hiding stomach cramps. <b>Reality.</b> It was the era's standard portrait pose for calm authority — statesmen all over Europe were painted the same way. He was following fashion, not fighting pain.</p></div>
+ <div class="myth reveal"><p data-r><b>Myth.</b> He was slowly poisoned with arsenic on Saint Helena. <b>Reality.</b> The wallpaper theory dates from 1960 and has never convinced most historians. The autopsy found a cancerous, ulcerated stomach, and arsenic in period hair samples proves almost nothing, since everyone ingested it. Verdict: gastric cancer.</p></div>
+ <div class="myth reveal"><p data-r><b>Myth.</b> He invented the metric system. <b>Reality.</b> Revolutionary France adopted it in the 1790s, before he took power. What he did was export it — his administrators stamped metres and grams onto a continent, which is why it stuck.</p></div>
+</div>
+</section>
+
+<section id="legacy"><h2>Legacy</h2>
+
+<h3 id="l-built">What he built</h3>
+<div class="lgrid">
+ <div class="lcol good reveal">
+  <p data-r><b>The Code.</b> A civil code clear enough to read by lamplight; it still underlies private law in France, Belgium, Louisiana and a dozen legal families besides.</p>
+  <p data-r><b>Careers.</b> Promotion by merit instead of birth — scandalous in 1800, standard everywhere now.</p>
+  <p data-r><b>Schools.</b> The lycées and the great technical schools, built to manufacture officers and officials; still running under the same names.</p>
+  <p data-r><b>Money.</b> The Banque de France and a franc so stable that "solid as the franc" became a proverb for a century.</p>
+ </div>
+ <div class="lcol good reveal">
+  <p data-r><b>Honours.</b> The Legion of Honour, still France's highest decoration two centuries on.</p>
+  <p data-r><b>Administration.</b> Prefects, courts, archives — the skeleton of the modern French state, still recognisable today.</p>
+  <p data-r><b>The map.</b> Feudal dues abolished across the lands his armies crossed; old restrictions on Jews swept away in the German and Italian states; the metric system carried across borders.</p>
+  <p data-r><b>Stones.</b> The Arc de Triomphe — ordered in 1806, finished in 1836 — and the Parisian habit of thinking in monumental terms.</p>
+ </div>
+</div>
+
+<h3 id="l-cost">What it cost</h3>
+<div class="lgrid">
+ <div class="lcol bad reveal">
+  <p data-r><b>The dead.</b> Between three and a half and six million people, soldiers and civilians, all sides counted together.</p>
+  <p data-r><b>Slavery.</b> Restored in the French colonies in 1802; definitive abolition had to wait until 1848.</p>
+  <p data-r><b>Women.</b> The Code fixed the wife under the husband's legal authority — a rollback French law spent decades unwinding.</p>
+ </div>
+ <div class="lcol bad reveal">
+  <p data-r><b>Silence.</b> Censorship, secret police, and newspapers tolerated only at his pleasure.</p>
+  <p data-r><b>Loot.</b> Europe's galleries stripped for the Louvre; most of the masterpieces went home after 1815.</p>
+  <p data-r><b>A generation.</b> Conscription on a scale Europe had never seen — young men spent like ammunition from Spain to Moscow.</p>
+ </div>
+</div>
+
+<h3 id="l-after">After him</h3>
+<p data-r>The Memorial did its work. Stendhal followed the Grande Armée to Moscow and came home to write novels steeped in it; Victor Hugo grew up the son of a Napoleonic general with a royalist mother; Europe bought Las Cases's book like scripture and got itself a martyr.</p>
+<p data-r>Within a generation his nephew Louis-Napoléon was President of the French Republic — and then, by coup, Emperor Napoleon III. Bonapartism entered the language: the recipe of plebiscite, glory and a strongman would be borrowed, in one form or another, for the next century.</p>
+<p data-r>Two centuries on, France still runs on rails he laid — prefects, lycées, the Legion of Honour, the Code. And every generation redraws him: ogre, hero, administrator, tyrant, romantic legend again. Which says as much about the redrawing generation as it does about the man.</p>
+</section>
+
+<footer class="site">
+ <div class="fstrip"></div>
+ <p>Napoleon: an illustrated, read-aloud life. Content is in English because the speech engines speak English; figures are the standard estimates from general histories, rounded where historians disagree.</p>
+ <p class="tiny">Runs entirely in your browser — your device's voices, or the Kokoro model loaded from a CDN. Nothing is uploaded anywhere.</p>
+</footer>
+</main>
+<button id="totop" type="button" aria-label="Back to top"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3 L13 10 H3 Z" fill="currentColor"/></svg></button>
 <script>
 const $=id=>document.getElementById(id);
-let parts=[],run=0,tts,audio;
-document.querySelectorAll('main h3, p[data-r]').forEach(el=>el.addEventListener('click',e=>{if(!e.target.closest('a'))read(parts.indexOf(el))}));
-function route(){
-  const el=document.getElementById(location.hash.slice(1))||$('story'),page=el.closest('section');
-  stop();
-  document.querySelectorAll('section').forEach(x=>x.hidden=x!==page);
-  parts=[...page.querySelectorAll('h3, p[data-r]')];
-  $('start').length=0;
-  parts.forEach((p,i)=>{if(p.tagName==='H3')$('start').add(new Option(p.textContent,i))});
-  el===page?scrollTo(0,0):el.scrollIntoView();
+let parts=[],run=0,tts,audio,playing=false,counted=false;
+document.documentElement.classList.add('js');
+const root=document.documentElement;
+let theme='auto';
+try{theme=localStorage.getItem('nap-theme')||'auto'}catch(e){}
+function applyTheme(t){
+ theme=t;
+ if(t==='auto')root.removeAttribute('data-theme');else root.setAttribute('data-theme',t);
+ $('tbtn').textContent='Theme: '+t;
+ try{localStorage.setItem('nap-theme',t)}catch(e){}
 }
-function stop(){run++;speechSynthesis?.cancel();audio?.pause();parts.forEach(p=>p.classList.remove('on'));$('status').textContent=''}
+$('tbtn').onclick=()=>applyTheme(theme==='auto'?'light':theme==='light'?'dark':'auto');
+applyTheme(theme);
+const io='IntersectionObserver'in window?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}},{threshold:.1}):null;
+document.querySelectorAll('.reveal').forEach(el=>{io?io.observe(el):el.classList.add('seen')});
+function countUp(){
+ counted=true;
+ document.querySelectorAll('#numbers .num[data-n]').forEach(el=>{
+  const n=+el.dataset.n,t0=performance.now(),dur=1400,pre=el.dataset.pre||'',suf=el.dataset.suf||'';
+  const paint=v=>el.textContent=pre+Math.round(v).toLocaleString('en-US')+suf;
+  (function step(t){const p=Math.min(1,(t-t0)/dur);paint(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)})(t0);
+ });
+}
+function route(){
+ const el=document.getElementById(location.hash.slice(1))||$('story'),page=el.closest('section');
+ stop();
+ document.querySelectorAll('section').forEach(x=>x.hidden=x!==page);
+ parts=[...page.querySelectorAll('h3, [data-r]')];
+ $('start').length=0;
+ parts.forEach((p,i)=>{if(p.tagName==='H3')$('start').add(new Option(p.textContent,i))});
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+page.id));
+ if(page.id==='numbers'&&!counted)countUp();
+ el===page?scrollTo(0,0):el.scrollIntoView();
+}
+function stop(){
+ run++;playing=false;
+ speechSynthesis?.cancel();audio?.pause();
+ parts.forEach(p=>p.classList.remove('on'));
+ $('status').textContent='';$('rprog').style.width='0';
+}
 async function say(text,id){
-  const rate=+$('speed').value;
-  if($('engine').value==='device'){
-    await new Promise((ok,no)=>{const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=rate;u.pitch=+$('pitch').value;u.onend=ok;u.onerror=no;speechSynthesis.speak(u)});
-    return;
-  }
-  if(!tts){
-    $('status').textContent='Downloading voice…';
-    const {KokoroTTS}=await import('https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/+esm');
-    tts=await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX',{dtype:'q8',device:'wasm'});
-  }
-  if(id!==run)return;
-  $('status').textContent='Preparing…';
-  const out=await tts.generate(text,{voice:$('voice').value,speed:rate});
-  if(id!==run)return;
-  $('status').textContent='';
-  audio.src=URL.createObjectURL(out.toBlob());
-  await audio.play();
-  await new Promise(ok=>{audio.onended=ok;audio.onpause=ok});
+ const rate=+$('speed').value;
+ if($('engine').value==='device'){
+  await new Promise((ok,no)=>{const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=rate;u.pitch=+$('pitch').value;u.onend=ok;u.onerror=no;speechSynthesis.speak(u)});
+  return;
+ }
+ if(!tts){
+  $('status').textContent='Downloading voice…';
+  const {KokoroTTS}=await import('https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/+esm');
+  tts=await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX',{dtype:'q8',device:'wasm'});
+ }
+ if(id!==run)return;
+ $('status').textContent='Preparing…';
+ const out=await tts.generate(text,{voice:$('voice').value,speed:rate});
+ if(id!==run)return;
+ $('status').textContent='';
+ audio.src=URL.createObjectURL(out.toBlob());
+ await audio.play();
+ await new Promise(ok=>{audio.onended=ok;audio.onpause=ok});
 }
 async function read(from){
-  stop();const id=run;
-  audio=audio||new Audio();
-  try{
-    for(let i=from;i<parts.length&&id===run;i++){
-      parts[i].classList.add('on');parts[i].scrollIntoView({block:'center'});
-      for(const s of parts[i].textContent.match(/[^.!?]+[.!?]*/g)){
-        if(id!==run)return;
-        await say(s.trim(),id);
-      }
-      parts[i].classList.remove('on');
-    }
-  }catch(e){if(id===run)$('status').textContent='Voice failed. Try the other engine, in Chrome or Edge.'}
+ stop();const id=run;playing=true;audio=audio||new Audio();
+ if($('engine').value==='device')$('status').textContent='Reading…';
+ try{
+  for(let i=from;i<parts.length&&id===run;i++){
+   parts[i].classList.add('on');parts[i].scrollIntoView({block:'center'});
+   $('rprog').style.width=((i+1)/parts.length*100)+'%';
+   for(const s of parts[i].textContent.match(/[^.!?]+[.!?]*/g)){
+    if(id!==run)return;
+    await say(s.trim(),id);
+   }
+   parts[i].classList.remove('on');
+  }
+ }catch(e){if(id===run)$('status').textContent='Voice failed. Try the other engine, in Chrome or Edge.'}
 }
-$('play').onclick=()=>read(+$('start').value);
+document.querySelectorAll('main h3, main [data-r]').forEach(el=>el.addEventListener('click',e=>{if(!e.target.closest('a'))read(parts.indexOf(el))}));
+$('play').onclick=()=>read(+$('start').value||0);
 $('stop').onclick=stop;
+addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest('input,select,textarea,button,a')){e.preventDefault();playing?stop():read(+$('start').value||0)}});
+$('totop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+addEventListener('scroll',()=>$('totop').classList.toggle('show',scrollY>700),{passive:true});
 addEventListener('hashchange',route);route();
 </script>
 </body>
